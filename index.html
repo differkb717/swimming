@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游泳自學教材</title>
+<style>
+:root{--bg:#f4f8fa;--card:#fff;--ink:#16303a;--mute:#5d7580;--line:#d6e3e9;--acc:#0e7490;--acc2:#e0f2f7;--ok:#15803d;--warn:#b45309;--warnbg:#fef3c7}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a20;--card:#15262e;--ink:#e6f1f5;--mute:#97b0ba;--line:#26404b;--acc:#38bdf8;--acc2:#12323f;--ok:#4ade80;--warn:#fbbf24;--warnbg:#3a2e10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{padding:18px 16px 10px;max-width:880px;margin:0 auto}
+h1{margin:0;font-size:1.5rem}
+.sub{margin:4px 0 0;color:var(--mute);font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:880px;margin:0 auto}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:880px;margin:0 auto;padding:12px 12px 80px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h2,.card h3{margin:.1em 0 .4em}
+h2{font-size:1.2rem}h3{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:.93rem;cursor:pointer}
+.chip.on{background:var(--acc2);border-color:var(--acc);font-weight:600}
+a.chip{text-decoration:none;display:inline-block}
+.row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row input[type=checkbox]{width:22px;height:22px;margin-top:3px;flex:0 0 auto;accent-color:var(--acc)}
+.row label{flex:1;cursor:pointer}
+.row.done label{color:var(--mute);text-decoration:line-through}
+.min{flex:0 0 auto;color:var(--mute);font-size:.85rem;white-space:nowrap}
+.tag{display:inline-block;font-size:.78rem;border-radius:6px;padding:1px 8px;background:var(--acc2);color:var(--acc);margin-right:6px}
+.tag.w{background:var(--warnbg);color:var(--warn)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+.hint{color:var(--mute);font-size:.88rem}
+ul.plain{margin:.3em 0;padding-left:1.2em}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+button.act{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}
+button.ghost{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+label.f{display:block;margin:10px 0 2px;font-size:.9rem;color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:6px}
+.bars div{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--mute)}
+.entry{border-top:1px solid var(--line);padding:10px 0}
+.md{font-size:.96rem}.md h1{font-size:1.25rem}.md h2{font-size:1.12rem;margin-top:1.4em}.md h3{font-size:1.02rem}
+.md table{border-collapse:collapse;font-size:.88rem}.md td,.md th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.tw{overflow-x:auto}
+pre.raw{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.small{font-size:.85rem}
+@media print{nav,.noprint{display:none}section{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>🏊 游泳自學教材</h1>
+<p class="sub">目標：自由式 → 仰式 → 蛙式 → 蝶式，各 25 公尺連續游完 ・ 每週 1–2 次、每次約 2 小時 ・ 以「達成條件」進階，沒有期限</p>
+</header>
+<nav id="tabs">
+<button data-tab="today" class="on">今日練習</button>
+<button data-tab="path">學習路徑</button>
+<button data-tab="strokes">四式重點</button>
+<button data-tab="stretch">陸上伸展</button>
+<button data-tab="yt">YouTube 關鍵字</button>
+<button data-tab="log">練習日誌</button>
+<button data-tab="more">補充檢核</button>
+<button data-tab="full">原始教材</button>
+</nav>
+<main>
+
+<section id="today" class="on">
+<div class="card">
+<h2>今天在哪一個階段？</h2>
+<div class="chips" id="stageChips"></div>
+<div id="todayBody"></div>
+</div>
+<div class="card">
+<h2>蝶式「游 10 公尺就想站起來」快速診斷</h2>
+<p class="hint">點選你剛剛游完的感覺，看第一個要檢查的地方。來源：資料夾內〈蝶式〉教材的調整訊號。</p>
+<div class="chips" id="diagChips"></div>
+<div id="diagOut" class="hint">先點一個症狀。</div>
+</div>
+</section>
+
+<section id="path">
+<div class="card">
+<h2>學習路徑</h2>
+<p class="hint">不用週數，勾完「達成條件」再進下一階段。弱項（蝶式節奏換氣、仰式與自由式踢水）放在前三階段，蛙式維持手感即可。</p>
+</div>
+<div id="pathBody"></div>
+</section>
+
+<section id="strokes">
+<div class="card"><h2>四式重點（照你的上課順序）</h2><p class="hint">每一式只放「你現在最需要的」，完整內容在「原始教材」。</p></div>
+<div id="strokeBody"></div>
+</section>
+
+<section id="stretch">
+<div id="stretchBody"></div>
+</section>
+
+<section id="yt">
+<div class="card">
+<h2>YouTube 關鍵字</h2>
+<p class="hint">點下去會在 YouTube 開啟搜尋結果（不綁定特定影片，影片被下架也不怕）。關鍵字全部是中文，優先找到台灣教練的影片。可以先用最上面的「組合產生器」自選，也可以直接點下面現成的。看影片時請對照教練教你的版本，兩邊不一致就以教練為準。</p>
+</div>
+<div id="ytBody"></div>
+</section>
+
+<section id="log">
+<div class="card">
+<h2>新增一筆練習紀錄</h2>
+<form id="logForm">
+<label class="f">日期</label><input type="date" id="lDate" required>
+<label class="f">階段</label><select id="lStage"></select>
+<label class="f">今天練了什麼</label><textarea id="lDid" rows="3" placeholder="例：水下海豚腿 6 組、仰式打腿 25m×4"></textarea>
+<label class="f">蝶式連續游幾公尺才站起來（沒游就留空）</label><input type="number" id="lFly" min="0" max="100" step="0.5" inputmode="decimal">
+<label class="f">這次的感覺（1 很差 – 5 很好）</label><select id="lFeel"><option>3</option><option>1</option><option>2</option><option>4</option><option>5</option></select>
+<label class="f">想問教練的問題 / 下次要注意</label><textarea id="lAsk" rows="2"></textarea>
+<p><button class="act" type="submit">儲存紀錄</button></p>
+</form>
+</div>
+<div class="card"><h2>蝶式連續公尺趨勢</h2><div id="flyChart" class="hint">還沒有資料。</div></div>
+<div class="card"><h2>紀錄列表</h2><div id="logList"></div>
+<p class="noprint"><button class="ghost" id="exportBtn">匯出成檔案備份</button> <span class="hint">紀錄只存在這個瀏覽器；換手機或清除資料會消失，建議定期匯出。</span></p>
+</div>
+</section>
+
+<section id="more">
+<div class="card">
+<h2>手機側面錄影自我檢核</h2>
+<p class="hint">每式拍 1 趟側面（水面高度），下水後對照打勾。內容來自你資料夾的教材。</p>
+<div id="chkBody"></div>
+</div>
+<div class="card">
+<h2>量化指標（讓進步看得見）</h2>
+<ul class="plain">
+<li>25 公尺的划手數（越少、划距越長）。</li>
+<li>蝶式連續游到第幾公尺才站起來（日誌會畫趨勢）。</li>
+<li>四式串接時，每式之間休息幾秒（30 → 15 → 0）。</li>
+<li>每次練習的主觀感覺 1–5 分。</li>
+</ul>
+</div>
+<div class="card">
+<h2>安全與保養</h2>
+<ul class="plain">
+<li>蝶式最容易受傷的是肩膀、腰背、腳踝；下水前一定先暖身拉筋。</li>
+<li>蝶式動作一散掉就停或改游自由式，不要帶著壞動作硬撐。</li>
+<li>蝶式上下切換水面，可選「絕對平面」蛙鏡減少折射不適。</li>
+<li>有肩膀舊傷時，蝶式的大幅度划手請先問教練。</li>
+</ul>
+</div>
+<div class="card">
+<h2>資料夾目前還缺的（建議之後補）</h2>
+<ul class="plain">
+<li><b>你們上課的四式銜接方式</b>（每式之間怎麼觸壁、換姿勢）：請教練示範後，自己補上文字或影片。</li>
+<li><b>經過驗證的影片連結</b>：目前只放關鍵字，找到好影片再收進資料夾。</li>
+<li>蛙式、仰式的教練逐字稿（目前只有蝶式與自由式有）。</li>
+</ul>
+</div>
+</section>
+
+<section id="full">
+<div class="card"><h2>原始教材（資料夾內容整理）</h2><p class="hint">以下是 SWIMMING 資料夾原檔的內容，原檔沒有被修改。點標題展開。</p></div>
+<details class="card doc" id="doc-free"><summary>自由式：主教材（自由式.md）</summary><div class="md"><h1>2026 自由式游泳精進完整教學指南：從姿勢到配速的十大技術面向</h1>
+<h2>TL;DR</h2>
+<ul>
+<li><strong>自由式的速度公式是「速度 = 划距 × 划頻」，而推進力壓倒性來自上半身</strong>：學術文獻（Biomechanics and Medicine in Swimming 收錄研究、PMC 期刊〈Arm Propulsion in Front Crawl Stroke〉）指出菁英選手划手貢獻約 87–90% 的推進速度，腿部僅約 10–13%。因此精進順序應為「先減水阻、穩定身體姿勢與轉肩，再談高肘抓水與推水效率，最後才是體能與配速」。</li>
+<li><strong>十大技術面向環環相扣</strong>：頭部沉一點、髖部上浮、以髖帶動身體轉動 30–45 度、入水走「11 點與 1 點」平行軌道避免過中線(crossover)、高肘早抓水(EVF)、水中持續吐氣不憋氣、單側純熟後練雙側換氣——這些是所有權威來源（台灣的黑貂、游泳多多、燿宇、betery、徐國峰《自由式的科學化訓練》，國外的 Swim Smooth、USMS、TritonWear、SwimSwam）反覆強調的共通核心。</li>
+<li><strong>從初學到高階要循序漸進</strong>：先用側踢、超人漂、6-1-6、catch-up、指尖拖水等分解動作建立平衡與水感，再導入 CSS 臨界速度測驗與間歇課表提升有氧引擎；長距離採 2 拍打腿與負分段(negative split)配速，短距離則用 6 拍打腿與高划頻。</li>
+</ul>
+<h2>Key Findings（核心結論）</h2>
+<ol>
+<li>
+<p><strong>推進力來源決定練習優先順序。</strong> 何巴巴引述澳洲研究指出「划手可以佔 60%-90% 的整體推進力」；學術文獻更精確：Biomechanics and Medicine in Swimming 收錄研究指出「一般認為菁英選手自由式手臂貢獻約 90% 的游泳速度」，PMC 期刊〈Arm Propulsion in Front Crawl Stroke〉指出「爬泳推進力有 87–90% 由上肢動作產生，踢腿僅貢獻約 10–13%」。這代表：對想精進的泳者而言，投資報酬率最高的是「身體姿勢 + 轉肩 + 高肘抓水」，而非拼命打腿。</p>
+</li>
+<li>
+<p><strong>「減少水阻」比「增加推進力」更優先。</strong> 徐國峰《自由式的科學化訓練》強調水阻與速度平方成正比（速度增加兩倍，阻力增加四倍），且 betery、運動筆記皆指出「泳姿不穩就急著練高肘抱水或核心踢腿，往往會被錯誤泳姿造成的阻力抵消」。</p>
+</li>
+<li>
+<p><strong>多數技術問題的根源是「呼吸」與「crossover（過中線）」。</strong> Swim Smooth 的 Paul Newsome 與 Effortless Swimming 的 Brenton Ford 都把呼吸列為修正順位第一（Ford:"nothing else matters until that is sorted"）；MyProCoach 總教練 Phil Mosley 在 TrainingPeaks〈3 Drills to Fix Your Swim Crossover〉指出「全球游泳教練機構 Swim Smooth 估計，其游泳診所學員中有 70% 有過中線問題」，且「有 crossover 的選手多游 10% 距離並不罕見——在 IRONMAN 賽事中這可能讓你多花 5 到 9 分鐘」。</p>
+</li>
+<li>
+<p><strong>身體轉動角度有明確區間。</strong> 綜合 TritonWear、360swim、EatSleepSwimCoach、SPEEDISWIM：非換氣時肩、髖轉動約 30–45 度，換氣時可到 45 度；衝刺約 30–45 度、長距離約 45–60 度；超過 45 度乃至接近 90 度的過度轉動反而降速並增加受傷風險。</p>
+</li>
+<li>
+<p><strong>划頻與划距要一起看，「滑行」是缺點。</strong> Swim Smooth 明確反對過度滑行（"glide is a dirty word"），並指出 Ian Thorpe 看似滑順（技術訓練時可 32 划/50m），但比賽划頻其實高達約 77 次/分（MyProCoach）；徐國峰同樣強調「增加划頻時划距也要保持一定，否則只是空划」。</p>
+</li>
+</ol>
+<h2>Details（各技術面向的具體操作、重點與練習）</h2>
+<h3>面向 1：身體姿勢與流線型（Body Position &amp; Streamline）</h3>
+<p><strong>操作說明：</strong>
+- <strong>頭部位置</strong>：臉朝池底，眼睛看正下方（或斜前下方約 30 度）；耳朵沒入水中。何巴巴與黑貂都強調「初學者避免為了看前方而抬頭過高」。RocketSwim 指出頭部只要偏差幾度就會使髖部下沉、水阻加倍。
+- <strong>身體平衡（蹺蹺板原理）</strong>：徐國峰指出「肺中太多空氣會使上半身太浮、下半身太沉」，因此換氣後要把氣吐掉；360swim 建議「輕微下壓胸口(press the chest)」使髖部上浮到水面。
+- <strong>核心穩定與髖部位置</strong>：betery 引 XPORTS 教練指出核心不足會造成骨盆前傾/後傾、下背痠痛；運動筆記《自由式的科學化訓練》書摘指出「穩定度是所有技術的基礎，而活動度足夠才能保持穩定」。
+- <strong>下半身下沉的三個技術修正</strong>（運動筆記書摘）：①減少打水幅度（打太深、太用力反而更沉）②「頭藏起來」不抬頭 ③手往前伸延長身體線。對力量不足者，手掌入水後可略指向「四點鐘方向」壓水，使下半身靠近水面。</p>
+<p><strong>注意重點：</strong> 駝背圓肩者要先做胸椎/肩關節活動度訓練，否則怎麼喊「腳抬起來」都沒用。</p>
+<p><strong>對應練習：</strong> 超人漂(streamline float，雙手交疊夾耳)、俯臥腹部支撐（陸上核心）、蹬牆流線型滑行。</p>
+<h3>面向 2：身體轉動 / 側身（Body Rotation / Rolling）</h3>
+<p><strong>操作說明：</strong>
+- <strong>轉動角度</strong>：非換氣約 30–45 度、換氣約 45 度（TritonWear、EatSleepSwimCoach 建議 35–45 度）。sprint 偏 30–45 度、長距離偏 45–60 度。
+- <strong>時機</strong>：TritonWear 指出「手入水、手臂前伸時身體轉向該側」，轉動要連續、避免出現停頓死點。
+- <strong>髖部帶動（hip-driven）</strong>：游泳多多以「棒球投手用身體旋轉加速手臂」比喻，強調用核心大肌群（胸大肌、闊背肌、斜方肌）帶動划水，而非只用手臂與肩膀。kknews 區分「肩驅(shoulder-driven)」與「髖驅(hip-driven)」，指出髖轉能帶動下半身力量、減輕手臂負擔。</p>
+<p><strong>注意重點：</strong>
+- <strong>過度轉動的害處</strong>（kknews）：划水過深、出水困難、肩膀受傷、塌腰、上下半身脫節。
+- 頭部要當軸心固定不動，否則會像蛇一樣扭來扭去(snaking/wiggle-butt)。
+- Effortless Swimming 指出「肩膀在水下轉太深」是造成 crossover 的主因之一。</p>
+<p><strong>對應練習：</strong> 側踢（kick on side，一手前伸一手貼大腿）、6-1-6 或 6-3-6（側踢 6 下→划 1 或 3 下換邊）、單臂划水、Bob Bowman 推薦的「八下踢腿+三下划手」轉體練習。</p>
+<h3>面向 3：划手技術（入水→抓水→划水→推水→出水→回復）</h3>
+<p>自由式划手分五階段（黑貂、游泳多多）：<strong>入水(Entry)→抱水/抓水(Catch)→划水(Pull)→推水(Push)→出水+空中移臂(Recovery)</strong>。</p>
+<p><strong>逐階段操作：</strong>
+- <strong>入水</strong>：指尖先入水，入水點在肩線延長線上（「11 點與 1 點」，MySwimPro 建議中指先入、約在肩前 45 公分/18 吋）；手掌略朝外下方，手腕略高於指尖。徐國峰「轉肩技術」描述：入水前肩膀高於水面、大拇指側先入，入水後手掌翻正朝池底，肩、肘、掌成一直線。
+- <strong>抓水（Catch / 高肘早抓水 EVF）</strong>：這是最關鍵的一步。手入水延伸後，<strong>手肘保持高位（靠近水面），前臂與手掌向下轉成垂直，指向池底</strong>，形成一個大「槳面」向後推水。360swim 的比喻：像手臂繞過一個橫放的木桶(over a barrel)。RocketSwim 提醒常見錯誤是「掉肘(dropped elbow)」——肘下沉、掌朝下而非朝後，推進力消失。
+- <strong>划水路徑</strong>：現代高速攝影顯示菁英選手其實是「相對直線向後拉」，過去的 S 形是身體轉動造成的視覺錯覺（RocketSwim）。徐國峰「支撐與移動理論」：手掌入水與出水位置幾乎相同，「真正移動的是身體，不是手」——手扣住水當支撐點，身體通過手臂前進。
+- <strong>推水</strong>：從胸口加速推到大腿旁，推到底再出水；黑貂指出手腕要「鎖死」讓手肘至指尖成直線，擴大前臂切面。betery 提醒初學者常「划到腰間就回來」，效率至少少一半。
+- <strong>出水/回復</strong>：小指或大拇指先出水，手肘高於手（高肘回復），前臂與手掌放鬆下垂，靠肩膀把手帶回前方。</p>
+<p><strong>注意重點：</strong> 直臂推水缺乏支撐點、力矩過大會傷肩（運動視界）；初學可先練直臂划水建立完整推水，進階再練屈臂高肘。</p>
+<p><strong>對應練習：</strong>
+- <strong>抓水/EVF</strong>：陸上「牆邊高肘」練習（面牆手臂上舉、前臂貼牆、肘與頭同高）；水中 sculling（撥水）、指尖拖水延遲抓水、划手板(TechPaddle/Finis Freestyler)、單臂+呼吸管。
+- <strong>握拳划(fist drill)</strong>：握拳游一趟再張開，張開後手掌像變大的槳，建立前臂水感。
+- <strong>catch-up（追趕划手）</strong>：一手保持前伸直到另一手划完追上，訓練 DPS、耐心與時機（Swim Like a Fish 提醒 catch-up 是慢速技術練習，非衝刺用）。</p>
+<h3>面向 4：打腿技術（Flutter Kick）</h3>
+<p><strong>操作說明：</strong>
+- <strong>由髖發力</strong>：USMS、coachslava、SPEEDISWIM 一致強調「從髖部發力，不是從膝蓋」，大腿帶動小腿，像鞭子(whip-like)。膝蓋只有輕微彎曲。
+- <strong>幅度</strong>：打腿保持在身體寬度內（SPEEDISWIM 建議垂直移動約 12–18 吋 / 30–45 公分），腳不露出水面也不掉到身體線以下。SABLE 引述腳尖上下最大幅度約 30–40 公分、膝關節最大屈度約 160 度。
+- <strong>踝關節柔軟度</strong>：腳背打直、腳踝放鬆、腳尖略內八（pigeon-toed）。踝關節僵硬（90 度卡住）會幾乎沒有推進力。USMS 建議「ankle sit（跪坐壓腳背）」伸展，並可用蛙鞋改善。
+- <strong>打腿節奏</strong>：
+  - <strong>2 拍(2-beat)</strong>：每次手臂週期打一下，長距離/三鐵省力用，主要維持平衡。
+  - <strong>4 拍(4-beat)</strong>：中距離折衷。
+  - <strong>6 拍(6-beat)</strong>：短距離衝刺用，推進力強但耗氧（Ian Thorpe 400 自世界紀錄用 6 拍）。
+- <strong>與轉動同步</strong>：TritonWear、何巴巴指出「左手左腳、右手右腳」——左手推水同時左腳下踢，抵消上半身右傾、在腹部形成支撐點。</p>
+<p><strong>注意重點：</strong> 剪刀腳、鋤頭腳（勾腳尖）、騎腳踏車式打腿都是常見錯誤，會使下半身下沉。換氣時別忘記持續打腿。</p>
+<p><strong>對應練習：</strong> 扶板打腿、超人漂打腿（不用板、雙手夾耳）、側踢打腿、Overkick free（打腿加倍、划手放慢）。</p>
+<h3>面向 5：換氣技術（Breathing）</h3>
+<p><strong>操作說明：</strong>
+- <strong>吐氣是關鍵（不是吸氣）</strong>：Swim Smooth 與徐國峰皆強調「頭在水中時用鼻子（或口鼻）持續、等量地吐氣，切勿憋氣」。徐國峰原文：「除了轉頭吸氣，頭在水面下時要一直保持吐氣的狀態，切勿憋氣。而且吐出的氣泡量最好維持等量，不要忽快忽慢。」憋氣使身體緊繃、二氧化碳累積會觸發大腦「快呼吸」的恐慌訊號；持續吐氣讓二氧化碳有出口，游起來更放鬆。
+- <strong>鼻吐嘴吸</strong>：頭在水中鼻子吐氣，出水面用嘴吸氣（黑貂）——嘴進水還能吐掉，鼻進水很難受。
+- <strong>轉頭不抬頭</strong>：用身體轉動帶動頭轉，不刻意抬頭（抬頭破壞流線、下半身下沉）。利用身體前進時臉頰兩側形成的「渦流波谷」換氣，嘴角出水面即可，不必整臉出水。
+- <strong>時機</strong>：右手入水後開始吐氣→右臂划到肩下加大吐氣並轉頭→右臂出水時張嘴吸氣→空中移臂前半段結束吸氣、頭轉回。運動視界提醒初學可「先轉頭再划手」或「同時開始」，避免「手快划完才轉頭」。
+- <strong>單側 vs 雙側</strong>：初學先練慣用邊，純熟後練雙側換氣（bilateral，每 3 划一次）。燿宇/運動筆記指出雙側換氣能矯正划手（單側換氣會忽略非換氣側的划手細節、造成方向偏移與肌肉發展不均）。</p>
+<p><strong>注意重點：</strong> 換氣不順常不是換氣本身的問題，而是划手方向/助力不足或身體平衡差（燿宇、鐵人私塾威志教練：「划手方向錯→抱水無力→速度不足→抬頭找氣→更沉」）。</p>
+<p><strong>對應練習：</strong> 池邊左右各 5 次吐吸、側踢換氣（每踢 6 下轉頭吸一次）、單臂划+呼吸管、陸上「吸氣把腰撐開」腹式呼吸練習（徐國峰：一手摸肚臍、一手摸後背，吸氣時兩手都要感覺膨脹；此動作在陸地上練，不要邊游邊練）。</p>
+<h3>面向 6：划頻與划距（Stroke Rate &amp; DPS）</h3>
+<p><strong>操作說明：</strong>
+- <strong>公式</strong>：速度 = 划距(DPS) × 划頻(SR)。要變快，兩者至少一者提升且另一者不衰退。
+- <strong>划頻參考值</strong>（The Race Club、Triathlete）：50 自衝刺 120–150；200–800 自約 70–100；1500 自約 60–100。業餘長距離泳者好的目標約 70–90（The Endurance Store）；很多「滑行型」業餘者只有 40–50。
+- <strong>划距/划次參考</strong>：Swim Smooth 指 25m 池業餘者多為每趟 16–30 划；但反對盲目追求低划次（低於 30–35 划/50m 常導致滑行）。
+- <strong>hip-driven vs shoulder-driven</strong>（Triathlete）：划頻 50–70 偏髖驅（每划力量大、DPS 長）；85–100 偏肩驅（划頻快如螺旋槳）。
+- <strong>SWOLF 效率指標</strong>（徐國峰）：SWOLF = 單趟划手次數 + 單趟秒數，標準約 60（50m 游 40 秒、單手划 20 次）。SWOLF 的極致由俄羅斯短距離傳奇 Alexander Popov 保持：游泳分析師 Evan Morrison〈SWOLF and Swimming Efficiency〉記載其「25 秒 + 20 划 = SWOLF 45」的驚人數字；Popov 2000 年 50 自世界紀錄 21.64 秒僅用 31 划（ISHOF/YourSwimLog）。</p>
+<p><strong>注意重點：</strong> Swim Smooth 強調「水的密度是空氣的 800 倍，滑行/停頓會讓你減速，下次划手要重新加速『水會變重』」；開放水域尤其不能用長滑行的低划頻。</p>
+<p><strong>對應練習：</strong> Tempo Trainer（Finis 節拍器夾泳鏡，設定目標划頻）、descending 50s（逐趟加速並數划次）、USMS「20-20」與「Odds and Evens」（單數趟求效率、雙數趟求划頻）。</p>
+<h3>面向 7：常見錯誤與矯正</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>常見錯誤</th>
+<th>後果</th>
+<th>矯正練習</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Crossover 過中線入水</strong></td>
+<td>傷肩、蛇行(wiggle-butt)、抓水無力；Swim Smooth 估 70% 診所學員有此問題，可能多游 10% 距離（IRONMAN 賽多花 5–9 分鐘）</td>
+<td>「11 點與 1 點」/火車軌道意象、雙手扶板打腿、側踢、Finis Freestyler 划手板、front kick drill</td>
+</tr>
+<tr>
+<td><strong>掉肘/直臂划水</strong></td>
+<td>力量向下而非向後、失速、傷肩</td>
+<td>握拳划、單臂划、想像「繞過木桶」</td>
+</tr>
+<tr>
+<td><strong>抬頭看前方</strong></td>
+<td>髖腿下沉、水阻加倍</td>
+<td>眼看池底、下壓胸口</td>
+</tr>
+<tr>
+<td><strong>抬頭換氣/過度轉頭</strong></td>
+<td>停頓、下半身沉、頸部受傷</td>
+<td>「rock not roll」轉 45 度、側踢換氣、雙側換氣</td>
+</tr>
+<tr>
+<td><strong>憋氣不吐氣</strong></td>
+<td>缺氧、恐慌、每划都要換氣</td>
+<td>水中持續吐氣、熱身時專注呼吸</td>
+</tr>
+<tr>
+<td><strong>平游不轉動(flat)</strong></td>
+<td>划手變短、水阻大、肩壓力大</td>
+<td>側踢、catch-up</td>
+</tr>
+<tr>
+<td><strong>過度滑行(overglider 死點)</strong></td>
+<td>動量消失、失速</td>
+<td>提早抓水、略提高划頻、Tempo Trainer</td>
+</tr>
+<tr>
+<td><strong>打水太深/剪刀腳/鋤頭腳</strong></td>
+<td>下半身沉、耗能</td>
+<td>減小幅度、扶板打腿、蛙鞋練踝柔軟度</td>
+</tr>
+<tr>
+<td><strong>overreaching 移臂過度前伸落水</strong></td>
+<td>傷肩、turbulence、身體下壓</td>
+<td>over switch drill、早入水（手落在頭與全伸中點）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>面向 8：訓練菜單與分解動作（Drills）</h3>
+<p><strong>核心 drill 清單（附目的）：</strong>
+- <strong>超人漂/流線型打腿</strong>：平衡、身體線。
+- <strong>側踢(kick on side)</strong>：轉動軸、換氣預備動作。
+- <strong>6-1-6 / 6-3-6</strong>：側踢 6 下→划 1 或 3 下換邊，練轉動與平衡。
+- <strong>catch-up（追趕划手）</strong>：DPS、時機、front quadrant。進階版 3/4 catch-up（前手划到 3/4 才換）。
+- <strong>指尖拖水(fingertip drag / zipper)</strong>：高肘回復、放鬆肩膀、正確入水角度。
+- <strong>握拳划(fist drill)</strong>：前臂水感、抓水。
+- <strong>單臂划(single-arm)</strong>：入水、延伸、抓水、轉動。
+- <strong>撥水(sculling)</strong>：手掌壓力感、抓水位置。
+- <strong>Tarzan/抬頭游</strong>：三鐵定位、頸部肌力。
+- <strong>Overkick free</strong>：打腿與划手連結、修剪刀腳。
+- <strong>Bob Bowman 八踢三划轉體</strong>：核心啟動轉體。</p>
+<p><strong>drill 原則（SwimSwam、RocketSwim）：</strong> 慢做、每個 drill 要有明確目的、做完要把技術「轉移」回正常游、不要只做一種 drill、25–50m 重複 3–4 次。</p>
+<p><strong>台灣 LEADER 進階團練範例：</strong> 「六腳一手」進階為「六腳三手/六腳五手」、「水下換手」加換氣或加高肘抱水，並導入划手板與水中麥克風。</p>
+<h3>面向 9：呼吸節奏與長距離配速（Pacing）</h3>
+<p><strong>操作說明：</strong>
+- <strong>CSS 臨界速度（Critical Swim Speed）</strong>：此概念源自學術公式 Wakayoshi et al. (1992)（Topend Sports 記載原版採 400m+50m：CSS = 350/(T400−T50)）；400m+200m 的實用版本由 Swim Smooth 的 Paul Newsome 推廣使用逾 15–20 年，他在 Scientific Triathlon EP#132 說明「早期用 400m 和 50m 測，後來認為 200m 更能反映衝刺速度真正的衰退率」。測法：同一場測 400m 與 200m 計時（中間 5 分鐘動態恢復），CSS/100m =（400m 秒數 − 200m 秒數）÷ 2，約等於你 1500m 全力配速，是所有訓練強度的基準。
+- <strong>訓練分區</strong>（TrainingPeaks、Topend Sports）：恢復 65–75% CSS；有氧基礎 75–85% CSS（CSS+10~15 秒）；閾值 90–100% CSS（CSS±5 秒，短休間歇）；速度 CSS−5 秒（短反覆長休）。8–12 週可進步 2–5%，每 4–8 週重測。
+- <strong>負分段(negative split)</strong>：長距離(800m+)後半比前半快最有效；游泳精靈與 USMS 課表常要求「後半每 100 快 5–15 秒」。
+- <strong>中距離配速</strong>（SwimOutlet）：200 自可用 80%→90%→100% 三段；或全程 90% 最後 50m 衝。
+- <strong>長距離省力策略</strong>（sgsinkorswim）：改 2 拍打腿省氧、屈肘抓水、每 3 划雙側換氣、絕不憋氣。
+- <strong>台灣科學化課表（徐國峰）</strong>：以 400 自為主課表（4 週、每週游 4 次+1 次專項力量+每天 10 分鐘活動度，流程為熱身→力量→技術→主課表→緩和），門檻為「45 分鐘內自由式完成 1500m」；透過 FINA 泳分建立「泳力表」(1–85 級，85 級等同世界紀錄)與個人化泳速區間，可用單一距離（如 100/200/400/800/1500m）最佳成績換算（RQ 跑力泳力檢測工具）。注意短池成績通常比長池快 1 分鐘以上，不可混用。</p>
+<h3>面向 10：從初學到高階的漸進式建議</h3>
+<p><strong>階段 A — 建立平衡與呼吸（初學）：</strong>
+先練踢水+流線型→單手划水→整合換氣（多數台灣教練順序）。工具：浮板、呼吸管。重點：超人漂、側踢、水中吐氣。每次 20–30 分鐘、每週 3 次，約 4–6 週能整合基本動作。</p>
+<p><strong>階段 B — 建立轉動與抓水（中階）：</strong>
+導入 6-1-6、catch-up、指尖拖水、單臂划、握拳划，建立髖驅轉動與高肘早抓水；開始練雙側換氣。可拆掉浮板做側踢換氣。</p>
+<p><strong>階段 C — 效率與水感（中高階）：</strong>
+用 Tempo Trainer 調整划頻/划距平衡、SWOLF 監控效率；加入陸上活動度（胸椎、肩、踝）與專項力量（支撐力、轉換支撐）；錄影分析修正 crossover。徐國峰主張「先力量（活動度是根本）、再技術」。</p>
+<p><strong>階段 D — 體能與配速（高階/競賽）：</strong>
+CSS 測驗→間歇課表（10×100 @ CSS）→長距離負分段；依項目選打腿節奏（短 6 拍、長 2 拍）與划頻策略；開放水域加定位(sighting)與雙側換氣。台灣 PTT/Mobile01 泳者常見的「1500m 卡 30–33 分」瓶頸，建議透過提高划頻、強化胸背肌力、CSS 間歇突破。</p>
+<h2>Recommendations（建議與行動步驟）</h2>
+<ol>
+<li>
+<p><strong>先錄影、先減阻。</strong> 用手機在池邊水面高度側錄，對照本指南檢查三件事：頭有沒有抬、入水有沒有過中線、有沒有滑行死點。這三者是投報率最高的修正點。<strong>改變門檻</strong>：若髖部明顯下沉，先做「頭藏起來+減少打水幅度+手前伸」與陸上胸椎/肩活動度，暫緩高階技術。</p>
+</li>
+<li>
+<p><strong>依程度選練習組合，不要一次改太多。</strong> 一次專注一個 drill 目的，做完立刻轉回正常游測試是否轉移成功。初學重側踢/超人漂；中階重 6-1-6/catch-up/指尖拖水；高階重 Tempo Trainer 划頻與 CSS 間歇。</p>
+</li>
+<li>
+<p><strong>呼吸永遠優先。</strong> 若換氣卡關，先檢查「水中有沒有持續吐氣」與「划手方向/助力」，而非一直練轉頭。純熟單側後務必練雙側換氣。</p>
+</li>
+<li>
+<p><strong>用數據設定進步基準。</strong> 每 4–8 週做一次 CSS（400m+200m）或單一距離計時；監控 SWOLF（目標往 60 靠近）與划頻。<strong>調整門檻</strong>：CSS 進步 2–5% 即可提高訓練配速；SWOLF 不降反升代表為追划頻犧牲了划距，需回頭練 DPS。</p>
+</li>
+<li>
+<p><strong>配速依距離分流。</strong> 短距離練高划頻+6 拍打腿；長距離/開放水域練 2 拍打腿+負分段+雙側換氣定位。長距離目標是「後半比前半快 5–15 秒/100m」。</p>
+</li>
+<li>
+<p><strong>善用台灣與國際資源。</strong> 中文系統化資源首推徐國峰《自由式的科學化訓練》（臉譜出版，2019）與其線上課程（城邦/Hahow）、黑貂/游泳多多/燿宇/betery 部落格、LEADER 團練；國際權威影片與課表可參考 Swim Smooth、USMS、TritonWear、MySwimPro、Effortless Swimming、SwimSwam。</p>
+</li>
+</ol>
+<h2>Caveats（注意事項與限制）</h2>
+<ul>
+<li><strong>推進力比例是概略值。</strong> 學術文獻給出「手臂約 87–90%、腿約 10–13%」，何巴巴引用的則是「60–90%」；實際比例會因泳者程度、距離、泳姿（髖驅/肩驅）而異，應視為方向性原則而非精確數字。</li>
+<li><strong>S 形划水已被修正。</strong> 傳統教材（含部分台灣舊講義，如水里商工體育講義仍教 S 形路徑）；現代高速攝影顯示菁英選手實為近直線後拉，S 形是身體轉動的視覺錯覺，練習時應以「直線向後推水+身體轉動」為準。</li>
+<li><strong>角度與節拍是區間而非鐵律。</strong> 轉動 30–45 度、打腿節拍 2/4/6 拍都應依個人身材、柔軟度、項目距離實驗調整，非一體適用。</li>
+<li><strong>CSS 雙距離公式細節。</strong> 本指南採用 Swim Smooth 推廣的 400m+200m 版本；原始學術公式（Wakayoshi 1992）為 400m+50m。徐國峰書中泳力表主要以單一距離最佳成績換算，其臨界速度章節的確切雙距離公式建議查閱實體書第四章原文確認。</li>
+<li><strong>部分內容含商業性或未具名來源。</strong> 若干 drill 說明來自器材/教練行銷網站，技術描述雖與主流一致，但引用時已盡量以權威機構（USMS、Swim Smooth、TritonWear、學術期刊）為主；內容農場文章（如 ppfocus）之特定數字未採用。</li>
+<li><strong>安全提醒。</strong> 練習高階間歇、憋氣或開放水域前應充分熱身、有人陪同或在救生員視線內；肩膀有不適應調整 crossover 與過度前伸並就醫評估，避免「swimmer's shoulder」（研究顯示 40–91% 競技泳者曾有肩痛）。</li>
+</ul></div></details>
+<details class="card doc"><summary>自由式 附錄：Learn to swim freestyle_ a simple step by step guide.txt</summary><div class="md"><pre class="raw">https://www.youtube.com/watch?v=6_vXycbD2TM
+
+這是一份影片的完整逐字稿：
+
+In this video I&#x27;m going to break the freestyle technique down into a simple step-by-step guide.
+
+Freestyle, also known as front crawl, is the most popular swimming stroke. Everyone can improve their technique, even the best swimmers. So, here we go.
+
+Freestyle is performed on our front, face down, horizontal and parallel to the surface of the water. Our body position is fundamental to reducing drag as we swim through the water. 
+The aim is to be as streamlined as possible throughout.
+
+One of the key areas to reducing drag is by focusing on the head position. Often swimmers will lift their heads to breathe or to look down the pool ahead of them. 
+But this can cause their hips and legs to sink, resulting in increased drag.
+
+Instead, you should work on holding your head in a relaxed and neutral position, looking down almost directly at the floor below. We&#x27;ll get onto the breathing aspect very shortly.
+
+But first of all, let&#x27;s discuss the movement of the arms. The hands should enter and start the stroke in front, outstretched and in line with our shoulders. 
+The aim is to pull back through the water, pushing towards our feet and therefore propelling us forward.
+
+This starts with what we call the catch at the very front of the stroke as soon as our hand enters the water. 
+The action is simply a slight press down with the hand with a high elbow. 
+Often we liken this action to putting your arm around a barrel so that you can get your elbow up into a nice strong position.
+
+Done correctly and you should feel like you have a good purchase of the water and ready to transition into the pull phase. 
+By this point, the hand should be starting to come underneath the head. Here we&#x27;re looking to have the fingertips pointing down towards the bottom of the pool with our palms facing towards our feet. You want to pull straight back directly underneath the body with a 90 to 120 degree flex in the elbow.
+
+Now let&#x27;s finish the pull phase off. As your hand passes your chest and stomach, you should seamlessly begin extending the arm out whilst still pushing against the water. As the arm fully extends, the hand will be alongside the hip, ready to begin the recovery phase of the stroke.
+
+This starts by lifting the hand and arm out of the water, led by the elbow. Use this forward and outward movement of your elbow to help drive your hand forward. You should aim for the hand to enter the water in line with the shoulder and almost slice down into the water just in front of your head. Then extend the arm out under the water before moving straight into the catch phase again.
+
+Of course, you may be wondering how breathing fits into all of this. The key to breathing in swimming is not to hold your breath. You should take a breath in and then you should slowly release and trickle it out until your next. With freestyle, we breathe to either side of the body. A breath is taken when extending out and catching with one arm and extending out and starting the recovery with the other.
+
+This is achieved by rotating both the head and the body to present the mouth to the air. It&#x27;s important you don&#x27;t breathe up to the sky. Instead, you should imagine you&#x27;re trying to keep one eye in the water and one out. Best practice is to breathe to either side to achieve a nice symmetrical stroke. This is normally performed by breathing every three strokes. However, if you find you&#x27;re out of breath, try breathing every two and then switching sides every so often.
+
+Now for the leg kick, which is just as important. Freestyle kick is an alternating movement of the legs up and down. The movement should mostly come from the hips rather than from the knees. Of course, make sure you have a soft bend in the knee so there is a slight bit of movement, but make sure you&#x27;re not trying to kick a football for that leg kick movement. So start from the hip, extending all the way through to the flick of the ankle. The kick should also be a fluid up and down movement with both the up and down providing propulsion.
+
+And finally, rotation. You may have noticed me mentioning this along with the breathing. This is a tricky skill to master. So in terms of progression, I would always advise that swimmers focus on the fundamentals first: the catch, the pull, the kick, and breathing, and then add in the rotation when they&#x27;re ready. However, once we do start rotating, you can start to use those large back muscles and essentially get more power into the stroke. It also gives us a little bit more reach on the catch and in turn reduces our surface area through the water.
+
+The best way to explain the rotation is that as your hand enters the water and stretches out, you should rotate onto your side facing away from that extended arm. This should be roughly somewhere between 40 to 70 degrees. Then as the arm pulls down underwater, start rolling around and back onto your stomach. Then as the arm extends out of the back of the stroke, use the hand passing your hip as a cue to rotate that hip around to the other side. This should be a seamless action and crucially the head, shoulders, and hips should all rotate in sync.
+
+Well there we go, that is the freestyle technique. The main thing is that you focus on one thing at a time. It&#x27;s very hard to combine all of these together, so take your time with it. If you enjoyed today&#x27;s video, please do give it a like and subscribe to the channel. See you next time.</pre></div></details>
+<details class="card doc"><summary>自由式 附錄：Learn to swim freestyle_ a simple step by step guide自由式游泳教學：簡單的循序漸進指南.md</summary><div class="md"><h2>逐句翻譯成繁體中文台灣用語與英語，雙語對照，方便我理解並學習英文，產出markdown格式</h2>
+<p>這是一份將影片逐字稿翻譯為繁體中文（台灣習慣用語）與英文的雙語對照表，並採用了 Markdown 格式排版，方便您對照學習！</p>
+<p>自由式游泳教學：簡單的循序漸進指南
+Learn to Swim Freestyle: A Simple Step-by-Step Guide
+1. 簡介與身體姿勢 (Introduction &amp; Body Position)
+**** In this video I'm going to break the freestyle technique down into a simple step-by-step guide.   </p>
+<p>翻譯： 在這支影片中，我將把自由式的技巧拆解成簡單的循序漸進指南。   </p>
+<p>**** Freestyle, also known as front crawl, is the most popular swimming stroke.   </p>
+<p>翻譯： 自由式（Freestyle），也被稱為捷泳（Front crawl），是最受歡迎的游泳姿勢。   </p>
+<p>**** Everyone can improve their technique, even the best swimmers. So, here we go.   </p>
+<p>翻譯： 每個人都可以精進自己的技巧，即使是最頂尖的泳者也不例外。那麼，我們開始吧。   </p>
+<p>**** Freestyle is performed on our front, face down, horizontal and parallel to the surface of the water.   </p>
+<p>翻譯： 自由式是在身體趴向水面、臉朝下、並與水面保持水平且平行的狀態下進行的。   </p>
+<p>**** Our body position is fundamental to reducing drag as we swim through the water.   </p>
+<p>翻譯： 當我們在水中前進時，身體的姿勢是減少阻力的關鍵基礎。   </p>
+<p>**** The aim is to be as streamlined as possible throughout.   </p>
+<p>翻譯： 我們的目標是在整個過程中，盡可能讓身體保持流線型。   </p>
+<p>**** One of the key areas to reducing drag is by focusing on the head position.   </p>
+<p>翻譯： 減少阻力的核心重點之一，就是專注於頭部的位置。   </p>
+<p>**** Often swimmers will lift their heads to breathe or to look down the pool ahead of them.   </p>
+<p>翻譯： 泳者常常會抬頭呼吸，或是抬頭看著泳池的前方。   </p>
+<p>**** But this can cause their hips and legs to sink, resulting in increased drag.   </p>
+<p>翻譯： 但這會導致他們的臀部和雙腿下沉，進而造成阻力增加。   </p>
+<p>**** Instead, you should work on holding your head in a relaxed and neutral position, looking down almost directly at the floor below.   </p>
+<p>翻譯： 相反地，你應該試著讓頭部保持在放鬆且中立的位置，眼睛幾乎是直接直視下方的池底。   </p>
+<p>**** We'll get onto the breathing aspect very shortly.   </p>
+<p>翻譯： 我們很快就會談到呼吸的部分。   </p>
+<ol start="2">
+<li>手臂動作：抱水、划水與推水 (Arm Movement: Catch, Pull &amp; Finish)
+**** But first of all, let's discuss the movement of the arms. The hands should enter and start the stroke in front, outstretched and in line with our shoulders.   </li>
+</ol>
+<p>翻譯： 但首先，我們來討論手臂的動作。雙手應該在前方入水並開始划水，手臂要向前伸直並與肩膀同寬。   </p>
+<p>**** The aim is to pull back through the water, pushing towards our feet and therefore propelling us forward.   </p>
+<p>翻譯： 其目的是在水中向後划，往腳的方向推水，進而產生向前推進的力量。   </p>
+<p>**** This starts with what we call the catch at the very front of the stroke as soon as our hand enters the water.   </p>
+<p>翻譯： 當我們的手一入水，在划水動作的最前端，就是我們所謂的「抱水（The catch）」階段。   </p>
+<p>**** The action is simply a slight press down with the hand with a high elbow.   </p>
+<p>翻譯： 這個動作基本上就是保持高肘（High elbow），同時手掌輕輕向下壓。   </p>
+<p>**** Often we liken this action to putting your arm around a barrel so that you can get your elbow up into a nice strong position.   </p>
+<p>翻譯： 我們常把這個動作比喻成用手臂抱著一個大水桶，這樣就能把手肘抬高，維持在一個很好發力的強壯姿勢。   </p>
+<p>**** Done correctly and you should feel like you have a good purchase of the water and ready to transition into the pull phase.   </p>
+<p>翻譯： 如果動作正確，你應該會感覺到自己很好地抓住了水，並準備好過渡到「划水（Pull）」階段。   </p>
+<p>**** By this point, the hand should be starting to come underneath the head.   </p>
+<p>翻譯： 到了這個時候，手應該開始來到頭部的正下方。   </p>
+<p>**** Here we're looking to have the fingertips pointing down towards the bottom of the pool with our palms facing towards our feet.   </p>
+<p>翻譯： 此時我們要讓手指尖朝向泳池底部，且手掌面朝向腳的方向。   </p>
+<p>**** You want to pull straight back directly underneath the body with a 90 to 120 degree flex in the elbow.   </p>
+<p>翻譯： 你要讓手肘保持 90 到 120 度的彎曲，在身體正下方直接往後划。   </p>
+<p>**** Now let's finish the pull phase off. As your hand passes your chest and stomach, you should seamlessly begin extending the arm out whilst still pushing against the water.   </p>
+<p>翻譯： 現在我們來完成划水階段。當你的手經過胸部和腹部時，你應該在持續推水的同時，順暢無縫地開始將手臂向後伸直。   </p>
+<p>**** As the arm fully extends, the hand will be alongside the hip, ready to begin the recovery phase of the stroke.   </p>
+<p>翻譯： 當手臂完全伸直時，手會停在臀部旁邊，準備好開始進行划水動作的「空中移臂（Recovery）」階段。   </p>
+<ol start="3">
+<li>空中移臂與呼吸 (Recovery &amp; Breathing)
+**** This starts by lifting the hand and arm out of the water, led by the elbow.   </li>
+</ol>
+<p>翻譯： 這個階段的開始，是由手肘帶領，將手和手臂提起離開水面。   </p>
+<p>**** Use this forward and outward movement of your elbow to help drive your hand forward.   </p>
+<p>翻譯： 利用手肘向前方及向外側的移動，來協助帶動你的手向前推進。   </p>
+<p>**** You should aim for the hand to enter the water in line with the shoulder and almost slice down into the water just in front of your head.   </p>
+<p>翻譯： 你的目標是讓手在與肩膀同寬的線上入水，並且幾乎是在頭部前方直接切入水中。   </p>
+<p>**** Then extend the arm out under the water before moving straight into the catch phase again.   </p>
+<p>翻譯： 接著在水面下將手臂向前延伸，然後直接再次進入抱水階段。   </p>
+<p>**** Of course, you may be wondering how breathing fits into all of this.   </p>
+<p>翻譯： 當然，你可能會很好奇呼吸要怎麼融入這整個動作中。   </p>
+<p>**** The key to breathing in swimming is not to hold your breath.   </p>
+<p>翻譯： 游泳呼吸的關鍵在於「不要憋氣」。   </p>
+<p>**** You should take a breath in and then you should slowly release and trickle it out until your next.   </p>
+<p>翻譯： 你應該吸一口氣，然後慢慢地把氣吐出來、像細水長流那樣持續吐氣，直到下一次吸氣。   </p>
+<p>**** With freestyle, we breathe to either side of the body.   </p>
+<p>翻譯： 在游自由式時，我們是向身體的任一側來轉頭呼吸。   </p>
+<p>**** A breath is taken when extending out and catching with one arm and extending out and starting the recovery with the other.   </p>
+<p>翻譯： 當一隻手向前延伸抱水，而另一隻手向後延伸並開始移臂時，就是吸氣的時機。   </p>
+<p>**** This is achieved by rotating both the head and the body to present the mouth to the air.   </p>
+<p>翻譯： 這是透過同時旋轉頭部和身體，好讓嘴巴能露到空氣中來達成的。   </p>
+<p>**** It's important you don't breathe up to the sky. Instead, you should imagine you're trying to keep one eye in the water and one out.   </p>
+<p>翻譯： 重點是不要朝著天空（正上方）呼吸。相反地，你應該想像自己正努力保持一隻眼睛在水裡、一隻眼睛在水面外。   </p>
+<p>**** Best practice is to breathe to either side to achieve a nice symmetrical stroke.   </p>
+<p>翻譯： 最理想的練習方式是兩側都能換氣，以達到漂亮且對稱的划水動作。   </p>
+<p>**** This is normally performed by breathing every three strokes. However, if you find you're out of breath, try breathing every two and then switching sides every so often.   </p>
+<p>翻譯： 這通常是透過每划水三次換氣一次（三划一換）來進行。然而，如果你發現自己喘不過氣，可以嘗試每划兩次就換氣（兩划一換），然後每隔一段時間再換另一側呼吸。   </p>
+<ol start="4">
+<li>打水動作 (The Leg Kick)
+**** Now for the leg kick, which is just as important.   </li>
+</ol>
+<p>翻譯： 現在換到打水（Kick）的部分，這同樣非常重要。   </p>
+<p>**** Freestyle kick is an alternating movement of the legs up and down.   </p>
+<p>翻譯： 自由式的打水是雙腿上下交替的運動。   </p>
+<p>**** The movement should mostly come from the hips rather than from the knees.   </p>
+<p>翻譯： 這個動作主要應該來自於大腿（髖部）的帶動，而不是來自於膝蓋折曲。   </p>
+<p>**** Of course, make sure you have a soft bend in the knee so there is a slight bit of movement, but make sure you're not trying to kick a football for that leg kick movement.   </p>
+<p>翻譯： 當然，要確保你的膝蓋保持放鬆微彎，所以會有一點點的晃動，但切記在做打水動作時，不要像在踢足球一樣。   </p>
+<p>**** So start from the hip, extending all the way through to the flick of the ankle.   </p>
+<p>翻譯： 所以要從髖部發力，一路延伸到腳踝的甩動。   </p>
+<p>**** The kick should also be a fluid up and down movement with both the up and down providing propulsion.   </p>
+<p>翻譯： 打水也應該是流暢的上下律動，不論是下壓還是上抬都能提供推進力。   </p>
+<ol start="5">
+<li>進階技巧：身體旋轉與總結 (Advanced: Rotation &amp; Summary)
+**** And finally, rotation. You may have noticed me mentioning this along with the breathing.   </li>
+</ol>
+<p>翻譯： 最後，是身體的旋轉（Rotation）。你可能已經注意到我在講到呼吸時有提過這個。   </p>
+<p>**** This is a tricky skill to master. So in terms of progression, I would always advise that swimmers focus on the fundamentals first: the catch, the pull, the kick, and breathing, and then add in the rotation when they're ready.   </p>
+<p>翻譯： 這是一個很難掌握的技巧。所以就進度而言，我一向會建議泳者先專注於基本功：抱水、划水、打水和呼吸，等準備好之後再把身體旋轉加進來。   </p>
+<p>**** However, once we do start rotating, you can start to use those large back muscles and essentially get more power into the stroke.   </p>
+<p>翻譯： 然而，一旦我們開始加入旋轉，你就可以開始運用背部的大肌肉群，從根本上讓每次划水都更有爆發力。   </p>
+<p>**** It also gives us a little bit more reach on the catch and in turn reduces our surface area through the water.   </p>
+<p>翻譯： 它還能讓我們在抱水時伸展得更遠，進而減少我們在水中的迎水表面積（降低阻力）。   </p>
+<p>**** The best way to explain the rotation is that as your hand enters the water and stretches out, you should rotate onto your side facing away from that extended arm.   </p>
+<p>翻譯： 解釋轉體最好的方式是：當你的一隻手入水並向前延伸時，你的身體應該向另一側旋轉（面向遠離該延伸手臂的方向）。   </p>
+<p>**** This should be roughly somewhere between 40 to 70 degrees.   </p>
+<p>翻譯： 這個旋轉角度大約落在 40 到 70 度之間。   </p>
+<p>**** Then as the arm pulls down underwater, start rolling around and back onto your stomach.   </p>
+<p>翻譯： 接著，當手臂在水下向後划水時，身體開始轉回來，恢復成趴在水中的姿勢。   </p>
+<p>**** Then as the arm extends out of the back of the stroke, use the hand passing your hip as a cue to rotate that hip around to the other side.   </p>
+<p>翻譯： 隨後當手臂在划水尾端向後伸直時，以手掌經過臀部的動作為訊號，順勢將該側的髖部旋轉到另一邊。   </p>
+<p>**** This should be a seamless action and crucially the head, shoulders, and hips should all rotate in sync.   </p>
+<p>翻譯： 這應該是一個無縫接軌的連貫動作，更重要的是，頭部、肩膀和臀部都必須同步旋轉。   </p>
+<p>**** Well there we go, that is the freestyle technique. The main thing is that you focus on one thing at a time.   </p>
+<p>翻譯： 好啦，以上就是自由式的技巧。最重要的一點是，你一次只要專注在練習一件事就好。   </p>
+<p>**** It's very hard to combine all of these together, so take your time with it.   </p>
+<p>翻譯： 要把所有這些動作同時結合在一起是非常困難的，所以慢慢來、別著急。   </p>
+<p>**** If you enjoyed today's video, please do give it a like and subscribe to the channel. See you next time.   </p>
+<p>翻譯： 如果你喜歡今天的影片，請記得幫忙點個讚並訂閱這個頻道。我們下次見！</p></div></details>
+<details class="card doc"><summary>自由式 附錄：Smooth swimming step by step.txt</summary><div class="md"><pre class="raw">https://www.youtube.com/watch?v=LijdyVaaDnY&amp;t=173s
+Smooth swimming step by step
+
+以下是該影片的完整英文逐字稿原文：
+[00:03]
+On this video, I&#x27;ll show you a set of exercises that take 20 to 30 minutes and will help you start swimming like this. By the end of the video, you&#x27;ll know how to do at least one stroke that looks and feels like these ones.
+This video has five parts: this 100 meters freestyle swimming demonstration, five key points of the theory of this freestyle swimming technique, five common problems when trying to swim like this, exercises to help you swim smoother in five steps, and a giveaway.
+[01:08]
+Theory. Basics. There are many ways to swim freestyle or front crawl. This technique is efficient and moderately fast. I did a total of 50 strokes in 100 meters in one minute and five seconds. From now on, we will call it Arrow Freestyle.
+The key of the technique is that there are not a lot of extra movements. The only movements there are are optimized to help you move forward. It&#x27;s almost catch-up swim. Catch-up is a popular drill used by coaches to help swimmers glide and make their body longer. The kick is a two-beat kick, which means one kick per stroke. It helps save up energy since the legs have big muscles that use a lot of energy and oxygen.
+[02:02]
+Advantages and disadvantages of the Arrow technique. This is by no means the fastest way to swim. But when you perfect it, it can be pretty fast. Once you start swimming and practicing with this Arrow Freestyle technique, you can build up a lot of endurance and you&#x27;ll be able to swim long distances at a constant pace. That&#x27;s why this technique is often used by open water swimmers and long-distance pool swimmers in the middle part of their swim. It may seem easy to swim like this, but it does take a lot of effort, especially if you&#x27;re not used to it.
+[02:44]
+Five key points. The legs need to be synchronized with the arms. You kick down with your right leg at the same time that your right arm is pulling. The body needs to be as horizontal as possible. Your legs need to be very straight. Your breathing needs to be quick. Breathe faster than me for optimal results. Your arm should always wait for the opposite arm to almost finish before it starts moving, especially when you&#x27;re breathing. Since your arms are producing most of the forward movement, they should be very efficient, meaning: high elbow, vertical forearm as soon as possible, using the rotation to pull with bigger muscles, and having Barbie hands.
+[03:36]
+Common problems. You should expect five things to be your main obstacles. First, legs kicking fast instead of a two-beat kick. Second, splashing water instead of smooth swimming. Third, not enough glide. Fourth, balancing problems, difficulty maintaining a horizontal position. Fifth, kick and pull not synchronized.
+[04:05]
+Exercises to help you fix it. One stroke at a time. If I told you to swim at this pace with this technique and you have never done it, you would probably think that I am asking too much. But if instead, I ask you to spend 20 to 30 minutes trying to do just one stroke that looked and felt like this, you&#x27;d probably be up for the challenge. So let&#x27;s do that.
+One arrow stroke. Why only one stroke? Many coaches try to correct technique while swimmers are at full speed, swimming many laps. This is probably the worst time to try and correct technique since you&#x27;re tired, focused on other things, and probably in autopilot. At least in the beginning of changing your technique or trying out a new one, we believe that you need to slow things down and break things up into manageable pieces. Then, build your technique while you put together those small pieces.
+[05:06]
+What does it take? This Arrow Freestyle looks easy, but you actually need to master five things. And you can improve four out of those five things in just 20 to 30 minutes with the exercises I&#x27;m about to show you.
+[05:22]
+Balance. You need your body to be horizontal. You need your legs to not sink. This is a bit easier if you&#x27;re moving, kind of like riding a bicycle. Practice this: push off and stay still. Keep gliding with that horizontal balance by pushing your chest down and having a tight core and tight legs.
+[05:43]
+Mobility. This is unfortunately the one that you won&#x27;t be able to fix quickly. In order to put your forearm like this, you need to be able to move your shoulder like this. Stop this video and try to put your arms like this. If you can&#x27;t, you&#x27;ll need to do these stretches daily for a few weeks.
+[06:13]
+Control. We naturally have a tendency to move our legs fast in order to move faster, but for this technique, you need to control that tendency. You need very straight knees and pointing toes. You only bend them when you kick down once every stroke, and you never stop the plantar flexion. This is relatively easy to correct. To force yourself to stop kicking like crazy, put on a pull buoy between your legs, or a kickboard, or wrap a stretch band around your ankles—anything that stops you from kicking. And swim four 25s like this.
+[06:50]
+Listening. A good hand entry should sound like this. One kick per stroke sounds like this. If you hear this instead, it means that you&#x27;re doing something wrong. Find out what it is and do four to eight 25s listening carefully to try and swim smoother.
+Then, listen to your sense of touch. We have a lot of nerve endings in our skin. Use them by feeling how the water moves around you, around your hands, and around your torso. Feel the pressure against the top of your feet when you kick down. Notice that feeling of knife through butter when you have pointing toes. Feel how the forearm uses leverage to move you forward when it is perpendicular to your body. Do two 25s focusing on one part of the body: hands, forearms, torso, and feet, for a total of eight 25s.
+[08:00]
+Coordination. The final step is to coordinate the previous four steps. One Arrow Freestyle stroke like this is all that we&#x27;re going for right now. Remember: push off as horizontal as possible, and feel the water speeding up on your skin, and then slowing down as you start to lose speed. Before you stop moving, pull water with your forearm, trying to have it as perpendicular as possible, and glide on the side of your torso. At the same time that you&#x27;re doing your powerful pull, your leg of the same side of your body should be kicking down quickly.
+[08:40]
+What&#x27;s next? If you can coordinate at least one stroke and one kick on Arrow Freestyle while the other side of your body doesn&#x27;t move, you&#x27;ve done the hard part. The next time you practice, you&#x27;ll try to go for two arrow strokes, one on each side. You may stop after each cycle. Then, you can start connecting them in a row. After that, your next challenge will be to learn when and how to breathe. And if you want to swim 100 meters in 1:05 with this technique in a 25-meter pool, you&#x27;ll also need to learn underwater kicks and flip turns. We have covered those topics on other videos.
+Citations
+
+https://youtube.com/v/qH4bPaUsE0E
+https://youtube.com/v/n9boGL5aGFg</pre></div></details>
+<details class="card doc" id="doc-back"><summary>仰式：主教材（仰式.md）</summary><div class="md"><h1>仰式（背泳／Backstroke）教學與自學精進參考</h1>
+<blockquote>
+<p>這份文件整理了仰式游泳的技術細節、可操作練習與實證依據，以台灣中文資料優先，並補充香港、中國與英文優質技術內容。每則資源均標註年份、語言與來源，方便你在上仰式游泳課時作為精進參考。（適合直接轉存為 .md 檔）</p>
+</blockquote>
+<h2>TL;DR（三點結論）</h2>
+<ul>
+<li><strong>仰式的核心不是「用力」，而是「平衡＋旋轉」</strong>：把頭放正、視線朝上、髖部推高（想像肚臍要露出水面），身體沿脊椎長軸左右滾動——U.S. Masters Swimming 教練 Cokie Lepinski 明確建議「不是轉滿 90 度，而是介於 30–45 度之間，用核心而非肩膀去轉（rotate somewhere between 30–45 degrees... Rotate using your core, not your shoulders）」——是所有技術細節的共同基礎。</li>
+<li><strong>最值得優先參考的資源</strong>：中文以「游泳多多 swimdodo」（技術＋生物力學）、BETERY 運動誌（XPORTS 教練群，含常見錯誤修正）、tzuhsiang 數據行銷讚（完整分解動作菜單）為主；英文以 U.S. Masters Swimming（USMS）的 Backstroke 系列指南最系統、最具實證，MySwimPro、The Race Club、enjoy-swimming 為輔。</li>
+<li><strong>自學重點順序</strong>：先練仰漂與放鬆打腿（踝關節放鬆、由髖發力、六拍打腿）→ 加入轉肩與小指先入水的划手 → 用分解動作（6-kick switch、單臂仰式、Kayak Drill、額頭放水杯）修正臀部下沉與蛇行 → 最後才練出發、翻滾轉身與觸壁。</li>
+</ul>
+<hr />
+<h2>Key Findings（關鍵發現）</h2>
+<ol>
+<li>
+<p><strong>身體姿勢是一切的起點</strong>：仰式最常見的問題是臀部與腿下沉。權威來源一致指出，這通常來自「抬頭看腳尖」或「彎髖坐在水裡」。修正法是把頭放正、視線朝正上方、微微把胸肺往後躺、髖部推高，讓身體像一塊接近水平的長板。</p>
+</li>
+<li>
+<p><strong>頭部要「靜止」</strong>：頭一動，身體就跟著歪。經典自我檢核法是「額頭放一個裝水的塑膠杯」練習（backstroke cup drill），杯子不掉代表頭夠穩、視線朝上。</p>
+</li>
+<li>
+<p><strong>身體滾動（body roll）是仰式的引擎</strong>：仰式是「長軸泳姿」，肩膀的解剖構造（肩胛骨）使你在平躺時手臂無法有效向後抓水，因此必須靠核心與髖部驅動、沿長軸滾動約 30–45 度，才能做出有力的抓水並保護肩膀。切記由髖／核心帶動，不要只轉肩膀，也不要過度旋轉。USA Swimming 高效能顧問 Russell Mark 甚至提醒：「何時轉，比轉多少更重要（When to rotate is actually much more important than how much）」，並指出現在許多頂尖仰式選手每側旋轉其實不到 30 度，重點在把髖「向上」旋轉而非向下。</p>
+</li>
+<li>
+<p><strong>打腿：放鬆、由髖發力、腳背像蛙鞋</strong>：仰式採用鞭狀打腿（flutter kick），力量由大腿帶動小腿再傳到腳背，膝蓋微彎但不可像踩腳踏車，腳踝要放鬆（踝關節柔軟度是關鍵），腳尖微微內八。打腿寬度約 30–45 公分（12–18 吋）——前摩爾多瓦國家隊教練經營的 Rocket Swim Club 給的教練口訣是「小而快，不要大而慢（Small and fast, not big and slow）」，腳趾剛好觸及／輕破水面，膝蓋不破水面。與自由式相反，仰式的「上踢（upbeat）」是主要推進相位。</p>
+</li>
+<li>
+<p><strong>手臂：小指先入水、彎肘抓水、推到大腿</strong>：出水時大拇指先離水，入水時手掌旋轉成小指先入水，入水點在肩膀延長線（時鐘 11 點與 1 點方向），不可越過中線——USMS 引奧運金牌 Matt Grevers 的說法即為「手掌小指先入水，完美位置在時鐘 11 點與 1 點（The perfect placement is at the '11' and '1' positions on a clock）」。水面下靠彎肘（非直臂）抓水並一路推到大腿旁。初學者可先用「直臂划手」建立水感，進階再練彎肘抓水與推水。</p>
+</li>
+<li>
+<p><strong>呼吸雖自由，仍要有節奏</strong>：仰式臉在水面上、可隨時呼吸，但不該想吸就吸。建議固定節奏——一手划水（recovery）時吸氣、另一手划水時吐氣，避免憋氣導致快速疲勞。</p>
+</li>
+<li>
+<p><strong>分解動作（drills）是自學修正的核心工具</strong>：6-kick switch（六踢換邊）、單臂仰式、Kayak Drill（獨木舟／浮板推水）、額頭放水杯、靠牆／岸邊打腿等，是修正臀部下沉、蛇行、抓水太淺的可操作方法。</p>
+</li>
+<li>
+<p><strong>比賽規則（出發、轉身、觸壁）</strong>：仰式是唯一在水中出發的泳姿；出發與每次轉身後可潛泳並打水，但不得超過 15 公尺，該處頭必須露出水面。翻滾轉身時允許轉成俯臥，但必須以「一次連續的划手動作」啟動翻滾，離牆時須回到仰臥。終點須以仰臥觸壁。自 2023 年 2 月 21 日起 World Aquatics 更新規則：終點前頭部通過 5 公尺標記後可完全沒入水中。</p>
+</li>
+</ol>
+<hr />
+<h2>Details（分面向技術重點整理）</h2>
+<h3>A. 基本身體姿勢（streamline、平衡、髖部位置、避免下沉）</h3>
+<ul>
+<li>全身盡量水平貼近水面，髖部推高、腿略低於髖，形成利於打腿的微斜角。</li>
+<li>常見錯誤與修正：</li>
+<li><strong>抬頭看腳</strong> → 髖下沉、阻力大。修正：視線朝正上方（想著「肚臍保持乾燥」讓髖上浮）。</li>
+<li><strong>彎髖「坐在水裡」（V 字下沉）</strong> → 身體不成直線。修正：挺腹、吸足氣、身體往後往上躺，保持一直線。</li>
+<li><strong>刻意挺胸挺肚</strong> → 身體拱起、表面積變大反而其他部位沉下。修正：自然放鬆，不要多餘動作。</li>
+<li>自我檢核：扶牆推牆滑行（push &amp; glide），感受能否保持水平、髖腿浮到水面。</li>
+</ul>
+<h3>B. 頭部與視線位置、頸部放鬆</h3>
+<ul>
+<li>頭放正、後腦勺自然躺在水裡，水面線大約在耳朵位置，視線朝正上方（或略朝後）。</li>
+<li>頸部放鬆，下巴不要過度內縮或後仰。</li>
+<li>練習：額頭放水杯（cup drill）保持頭靜止；室內池可注視天花板鋼樑／定位點修正方向。</li>
+</ul>
+<h3>C. 身體滾動（body rotation / roll）的角度與時機</h3>
+<ul>
+<li>角度：USMS 教練 Cokie Lepinski 明確建議「不是轉滿 90 度，而是介於 30–45 度之間，用核心而非肩膀去轉」。USA Swimming 高效能顧問 Russell Mark 則指出許多頂尖選手每側其實旋轉不到 30 度、強調把髖向上旋轉、且「何時轉比轉多少更重要」。教練部落格 Swim Like A Fish 主張仰式約需 40 度、比自由式的 30 度多約 10 度，理由是「這多出的 10 度能讓手臂完全潛入水下抓水（allows swimmers to get their hands fully under the water）」。</li>
+<li>時機：滾動應與入水同步——回復手（recovery arm）即將入水時身體滾向該側，另一手同時結束水下推水準備出水。</li>
+<li>由髖與核心帶動、肩髖同步轉，不可只轉肩、不可過度旋轉（會失去推進力並增加阻力）。</li>
+</ul>
+<h3>D. 打腿技術（flutter kick）</h3>
+<ul>
+<li>力量由髖／大腿發動，傳導至小腿與腳背；膝蓋微彎（上踢時略彎），腳踝放鬆如蛙鞋，腳尖微內八。</li>
+<li>打腿寬度約 30–45 公分（12–18 吋），腳趾剛好觸及／輕破水面，膝蓋不破水面。生物力學研究（Wikipedia〈Flutter kick〉整理）指出「30 公分深度的打腿比 15 公分產生更多推進力，且高水準競技泳者打腿深度約在 40 公分」。</li>
+<li>六拍打腿（雙手各划一次搭配六次打腿、一次呼吸）是常見協調節奏。</li>
+<li>關鍵錯誤：踩腳踏車式打腿（過度彎膝、腳跟後勾）→ 髖下沉、越踢越沉；腳踝僵硬「鋤頭腳」→ 力量朝下而非朝後，甚至把人往後拉。</li>
+<li>踝關節柔軟度：USMS 指出「近期研究顯示，踝關節柔軟度在製造推進力上比大腿力量更重要（ankle flexibility is more of an important factor in creating propulsive forces than thigh strength）」，並建議把額外的陸上時間用於增加腳踝蹠屈（pointed/plantar）方向的活動度。可用跪坐壓腳背、腳踝繞環（ankle ABCs）等改善；定期使用蛙鞋也能逐步增加踝關節活動度。</li>
+</ul>
+<h3>E. 手臂動作（入水、抓水、推水、出水、手掌角度）</h3>
+<ul>
+<li>出水：大拇指先離水，直臂沿身側上舉、經頭頂上方。</li>
+<li>入水：手掌旋轉成小指先入水，入水點在肩膀延長線（時鐘 11 點與 1 點方向），不可越過頭部中線。</li>
+<li>抓水／推水：入水後靠身體滾動與彎肘（約 90 度～140–160 度視深度）抓水，把水往腳的方向推到大腿旁；避免直臂划水（阻力大又無推進力）。</li>
+<li>手掌角度與水感：可用「搖櫓（sculling）」練習訓練手掌抓水角度（流體力學上手掌與水流約 40 度時上舉力最大）。</li>
+<li>初學者：可先用「直臂二維划手」建立水感與節奏，熟練後再進階到彎肘抓水、連續手與推水。</li>
+</ul>
+<h3>F. 划手與打腿的協調</h3>
+<ul>
+<li>對側協調：兩手永遠處於相對位置（一手在頭上、一手在大腿旁），像划獨木舟（kayak principle）；配合六拍打腿。</li>
+<li>catch-up 型分解：每踢六下打腿才換一隻手划，用於初學者建立節奏與平衡。</li>
+<li>力量傳導：核心肌群是仰式的「底盤」，把大肌群力量透過轉體傳到四肢，比只用手臂省力且不易受傷。</li>
+</ul>
+<h3>G. 呼吸節奏</h3>
+<ul>
+<li>固定節奏：一手 recovery 吸氣、另一手 recovery 吐氣（避免憋氣）。</li>
+<li>進階：可等手掌通過頭／口鼻後再吸吐，減少水濺入口鼻。</li>
+<li>初學者可先「憋氣」增加浮力、提高成功率，動作連貫後再改正常呼吸。</li>
+<li>防嗆：嘴巴吸、鼻子吐（持續吐氣可防水逆流入鼻）。</li>
+</ul>
+<h3>H. 常見錯誤與修正（速查）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>成因</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>臀部／腿下沉</td>
+<td>抬頭、彎髖、打腿無效</td>
+<td>頭放正、挺腹後躺、髖推高、放鬆打腿</td>
+</tr>
+<tr>
+<td>蛇行（游歪）</td>
+<td>入水越過中線、左右手力量不均</td>
+<td>入水點在肩線、練雙邊、注視定位點</td>
+</tr>
+<tr>
+<td>手臂過度跨越中線</td>
+<td>入水點在頭後方</td>
+<td>雙臂平行仰式 drill、11/1 點入水</td>
+</tr>
+<tr>
+<td>身體僵硬、越踢越沉</td>
+<td>緊張、腳踝僵硬</td>
+<td>全身放鬆、練踝關節柔軟度</td>
+</tr>
+<tr>
+<td>抓水太淺、無力</td>
+<td>沒有轉體、直臂划水</td>
+<td>先轉體再抓水、彎肘、推到大腿</td>
+</tr>
+<tr>
+<td>快速喘、疲勞</td>
+<td>憋氣</td>
+<td>固定吸吐節奏</td>
+</tr>
+</tbody>
+</table></div>
+<h3>I. 自學／自我檢核與分解動作菜單（drills）</h3>
+<ul>
+<li><strong>仰漂 → 打腿 → 划手 → 轉肩</strong> 循序漸進（tzuhsiang 分解菜單）：</li>
+<li>打腿階段：手抱浮板踢 → 手伸直抓板踢 → 雙手放大腿踢 → 一手耳旁一手大腿踢 → 無浮板頭躺手上踢。</li>
+<li>轉肩階段：每踢六下轉肩一次（左右輪流）→ 一手耳旁一手大腿、轉肩出水 → 只划一手先轉肩再划 → 兩手交叉划。</li>
+<li><strong>6-Kick Switch（六踢換邊）</strong>：側身、一手伸直一手貼腿，踢六下再半划換邊，練肩髖旋轉與節奏。</li>
+<li><strong>單臂仰式（single-arm）</strong>：一次練一邊，修正兩側不平衡與抓水。</li>
+<li><strong>雙臂平行仰式（double-arm）</strong>：強迫在 11/1 點入水，修正越過中線。</li>
+<li><strong>Kayak Drill（獨木舟／浮板推水）</strong>：手持浮板半沒入水推水，強迫彎肘與轉體，適應用核心推水（游泳多多介紹的國外仰式常用分解動作）。</li>
+<li><strong>額頭放水杯（cup drill）</strong>：修正頭亂動、視線亂飄。</li>
+<li><strong>靠牆／岸邊打腿</strong>：先在岸邊坐姿用腳背挑水，習慣後再下水。</li>
+<li>訓練原則：drill 與正常游交替，不要無止盡只做 drill。</li>
+</ul>
+<h3>J. 踝關節與肩關節柔軟度訓練</h3>
+<ul>
+<li>踝關節（腳背）：跪坐壓腳背拉腳筋、腳踝繞環（ankle ABCs / ankle sit）、規律使用蛙鞋。腳背柔軟度直接決定打腿推進效率。</li>
+<li>肩關節：肩繞環、前吊（forward hang）等伸展；轉肩不足會過度擠壓肩膀肌肉、增加「游泳肩」風險。</li>
+<li>核心：仰式靠核心穩定底盤與傳導力量，可搭配陸上核心訓練（轉體仰臥起坐等）。</li>
+</ul>
+<h3>K. 出發、轉身與觸壁（規則與技巧）</h3>
+<ul>
+<li><strong>出發</strong>：仰式在水中出發，雙手握出發握把、雙腳踩牆（腳趾在水面下）。信號後拉身、拱背、雙腿蹬牆、雙臂向後帶入水，入水成流線，接水下海豚腳（不超過 15 公尺）。</li>
+<li><strong>翻滾轉身（flip turn）</strong>：靠 5 公尺旗判斷距離、數好划手次數；最後一次划手後轉成俯臥，以「一次連續划手」啟動前滾翻（可含一次海豚腳），腳觸牆後蹬牆回到仰臥、流線加海豚腳出水。轉身時收膝近胸、縮小迴轉半徑最快。</li>
+<li><strong>觸壁</strong>：終點須以仰臥觸壁。</li>
+<li><strong>規則更新</strong>：自 2023 年 2 月 21 日起 World Aquatics（USA Swimming 於 2023 年 3 月 10 日跟進）規定，終點前頭部通過 5 公尺標記後可完全沒入水中（此規則源於 2022 年布達佩斯世錦賽 Justin Ress 50 公尺仰式一度被判失格的爭議事件）；出發與轉身後 15 公尺內可完全潛泳，之後頭須露出水面。</li>
+</ul>
+<hr />
+<h2>推薦資源清單（附連結、年份、語言、重點）</h2>
+<h3>台灣中文資源（優先）</h3>
+<ol>
+<li>
+<p><strong>游泳多多 swimdodo：仰式游泳常見問題與划手時如何身體旋轉？</strong>
+   - 來源／作者：游泳多多（swimdodo，台灣游泳知識網站，整理自 The Race Club）；語言：繁中；年份：2016（持續更新，網站活躍至 2026）。
+   - 連結：https://www.swimdodo.com/backstroke-body-rotation/
+   - 重點：以圖解說明仰式為何要轉體、肩與髖同步轉動、核心發力抓水。值得參考因為它把國外選手（The Race Club）的生物力學觀念用中文清楚說明。</p>
+</li>
+<li>
+<p><strong>游泳多多：仰泳訓練 Kayak Drill（獨木舟訓練）</strong>
+   - 來源：游泳多多；語言：繁中；年份：近年（網站活躍）。
+   - 連結：https://www.swimdodo.com/kayakdrill/
+   - 重點：介紹國外仰式常用分解動作 Kayak Drill 的三大目的（強迫彎肘、強迫轉體、用核心推水），可操作性高。</p>
+</li>
+<li>
+<p><strong>游泳多多：游泳的任督二脈—柔軟度（含腳背柔軟度訓練）</strong>
+   - 來源：游泳多多；語言：繁中；年份：近年。
+   - 連結：https://www.swimdodo.com/flexibility-swim/
+   - 重點：腳背／踝關節柔軟度對打腿的影響與具體伸展動作，對仰式打腿直接相關。</p>
+</li>
+<li>
+<p><strong>游泳多多：水感／抓水／搖櫓原理</strong>
+   - 來源：游泳多多；語言：繁中；年份：近年。
+   - 連結：https://www.swimdodo.com/swim-rulling/
+   - 重點：手掌抓水角度（40 度上舉力最大）與搖櫓練習，四式通用，對仰式抓水有幫助。</p>
+</li>
+<li>
+<p><strong>BETERY 運動誌：仰式學好這 7 招 不嗆水還能輕鬆漂</strong>
+   - 來源／作者：BETERY 運動誌／張修豪（XPORTS 游泳學院總教練）等；語言：繁中；年份：2022。
+   - 連結：https://mag.betery.com.tw/learn-upside-down/
+   - 重點：仰漂關鍵、不要抱浮板、不要挺胸、放鬆打腿、直臂划手、初學憋氣、開放水域定位。由台灣專業教練撰寫，貼近初學者實況。</p>
+</li>
+<li>
+<p><strong>BETERY 運動誌：仰式老是沈入水中嗎？改善 3 個癥結點助你浮出水面</strong>
+   - 來源／作者：BETERY 運動誌／鐘蔚晨（XPORTS 榮星花園總教練）；語言：繁中；年份：2023。
+   - 連結：https://mag.betery.com.tw/swim-backstroke-backcrawl/
+   - 重點：針對腹部、頭部、手部三大癥結點的具體修正建議，含岸上打腿練習、觸壁與起身流程、蛇行成因。台灣教練實作觀點。</p>
+</li>
+<li>
+<p><strong>tzuhsiang 數據行銷讚：仰式教學—打水練習技巧＋划手動作解說</strong>
+   - 來源／作者：站長 Jacky；語言：繁中；年份：2021（2024 更新）。
+   - 連結：https://tzuhsiang.com/swimming/backstroke/
+   - 重點：最完整的初學者分解動作菜單（漂浮→打水→划手→轉肩→進階），含直臂划手七步驟與常見問題 Q&amp;A。可操作性最高。</p>
+</li>
+<li>
+<p><strong>黑貂 SABLE：仰式浮不起來嗎？最詳細仰式教學及動作解析攻略</strong>
+   - 來源：SABLE 黑貂（運動光學品牌部落格）；語言：繁中；年份：2022。
+   - 連結：https://www.sableoptics.com/blogs/達人推薦/106988
+   - 重點：仰式速度／優缺點、呼吸（嘴吸鼻吐）、手部圓周運動、由髖發力側身踢、手腳協調。內容技術性佳，惟為品牌部落格。</p>
+</li>
+<li>
+<p><strong>巴哈姆特 shan6845：游泳教學分享—初心者篇之仰式入門</strong>
+   - 來源：資深游泳教練（教學近 20 年）個人分享；語言：繁中；年份：早期教學文（長青內容）。
+   - 連結：https://home.gamer.com.tw/creationDetail.php?sn=1514935
+   - 重點：仰漂、仰漂站立（安全起身）、打腿與初級分段式划手的自學步驟，特別適合想自學者。</p>
+</li>
+<li>
+<p><strong>國立臺灣師範大學：仰式（教材頁）</strong></p>
+<ul>
+<li>來源：NTNU 個人教材頁；語言：繁中；年份：長青教材。</li>
+<li>連結：https://web.ntnu.edu.tw/~49430016/new_page_5.htm</li>
+<li>重點：仰式基本動作配合（兩臂各划一次、兩腿打水六次、呼吸一次）與流線姿勢，適合建立基本概念。</li>
+</ul>
+</li>
+<li>
+<p><strong>運動星球 sportsplanetmag：讓游泳者最放鬆身心的仰式 Backstroke</strong></p>
+<ul>
+<li>來源：運動星球（台灣運動媒體）；語言：繁中；年份：近年。</li>
+<li>連結：https://www.sportsplanetmag.com/article/desc/17052312104376537</li>
+<li>重點：仰式概念與放鬆導向介紹，適合入門觀念建立。</li>
+</ul>
+</li>
+<li>
+<p><strong>練健康 l-kk：水中競技的奧秘—游泳比賽背後的規則</strong></p>
+<ul>
+<li>來源：練健康；語言：繁中；年份：近年。</li>
+<li>連結：https://l-kk.tw/swimming-competition/</li>
+<li>重點：四式（含仰式）出發、轉身、觸壁與 15 公尺潛泳規則的中文說明，適合理解比賽規則。</li>
+</ul>
+</li>
+</ol>
+<h3>香港／中國中文資源（補充）</h3>
+<ol start="13">
+<li>
+<p><strong>黃埔體育會：背泳 4 個步驟游得更快</strong></p>
+<ul>
+<li>來源：黃埔體育會（香港）；語言：繁中；年份：近年。</li>
+<li>連結：https://www.whampoa.org.hk/faster-backstroke-in-4-steps/</li>
+<li>重點：身體位置（耳朵浸沒、水平面在太陽穴、顎微收）、轉肩、五米旗的作用。技術要點清楚。</li>
+</ul>
+</li>
+<li>
+<p><strong>新浪博客 keiferzhu：帥氣的滾翻轉身，簡單五步即掌握</strong></p>
+<ul>
+<li>來源：個人博客（中國）；語言：簡中；年份：早期教學文。</li>
+<li>連結：https://blog.sina.com.cn/s/blog_6f267f720102wel0.html</li>
+<li>重點：翻滾轉身五步分解練習（浮力棒輔助→徒手→接近牆判斷距離→轉體方向），可操作性高。適用自由式與仰式轉身概念。</li>
+</ul>
+</li>
+</ol>
+<h3>英文優質技術資源（實證／生物力學）</h3>
+<ol start="15">
+<li>
+<p><strong>U.S. Masters Swimming（USMS）：Backstroke 完整指南系列</strong></p>
+<ul>
+<li>來源：U.S. Masters Swimming；語言：英文；年份：持續更新。</li>
+<li>連結（身體位置）：https://www.usms.org/fitness-and-training/guides/backstroke/body-position</li>
+<li>連結（划手）：https://www.usms.org/fitness-and-training/guides/backstroke/pull</li>
+<li>連結（打腿陸上訓練）：https://www.usms.org/fitness-and-training/guides/backstroke/kick/dryland-exercises</li>
+<li>重點：以「翹翹板／肺部浮心」解釋身體平衡、彎肘抓水、直臂划水為何錯誤、踝關節柔軟度與陸上訓練。最系統、最具教練實證。</li>
+</ul>
+</li>
+<li>
+<p><strong>USMS：仰式分解動作文章（四個 drill、平衡三 drill、抓水推水）</strong></p>
+<ul>
+<li>來源：USMS；語言：英文；年份：持續更新。</li>
+<li>連結：https://www.usms.org/fitness-and-training/articles-and-videos/articles/four-drills-to-perfect-your-backstroke</li>
+<li>重點：奧運金牌 Matt Grevers 示範單臂／雙臂仰式、核心連結、11/1 點入水、30–45 度轉體、三划十踢 drill。權威且可操作。</li>
+</ul>
+</li>
+<li>
+<p><strong>MySwimPro：How To Swim Backstroke With Perfect Technique / Like a Pro</strong></p>
+<ul>
+<li>來源：MySwimPro（游泳訓練 App）；語言：英文；年份：2020、2024。</li>
+<li>連結：https://blog.myswimpro.com/2020/10/07/how-to-swim-backstroke-with-perfect-technique/</li>
+<li>連結：https://blog.myswimpro.com/2024/11/25/how-to-swim-backstroke-like-a-pro/</li>
+<li>重點：六大要素（身體位置、小指入水、呼吸、hip-driven vs shoulder-driven、水下海豚腳）、cup drill、11/1 點入水。條理清楚。</li>
+</ul>
+</li>
+<li>
+<p><strong>MySwimPro：The 5 Best Backstroke Drills</strong></p>
+<ul>
+<li>來源：MySwimPro；語言：英文；年份：2021。</li>
+<li>連結：https://blog.myswimpro.com/2021/12/13/the-5-best-backstroke-drills/</li>
+<li>重點：cup drill、catch-up drill、雙臂仰式、每划一次一海豚腳等 drill 與練習組。</li>
+</ul>
+</li>
+<li>
+<p><strong>enjoy-swimming：Backstroke 技術系列（身體位置、打腿、呼吸）</strong></p>
+<ul>
+<li>來源：Enjoy Swimming；語言：英文；年份：長青技術文。</li>
+<li>連結（身體與頭部）：https://www.enjoy-swimming.com/backstroke-swimming.html</li>
+<li>連結（打腿）：https://www.enjoy-swimming.com/backstroke-kick.html</li>
+<li>連結（呼吸）：https://www.enjoy-swimming.com/swimming-backstroke-breathing-technique.html</li>
+<li>重點：詳解 30–45 度滾動、腿下沉成因、上踢為主要推進相位、踝關節柔軟度、呼吸節奏。技術細節紮實。</li>
+</ul>
+</li>
+<li>
+<p><strong>The Race Club（Gary Hall Sr.）：Pulling Correctly in Backstroke</strong></p>
+<ul>
+<li>來源：The Race Club；語言：英文；年份：技術文。</li>
+<li>連結：https://theraceclub.com/aqua_note/pulling-correctly-in-backstroke/</li>
+<li>重點：先學轉體再抓水、彎肘 vs 直臂的推進與阻力差異、單臂 drill、陸上模擬划手動作。奧運級教練觀點。</li>
+</ul>
+</li>
+<li>
+<p><strong>Swim Like A Fish：Backstroke Rotation / USA Swimming Rules to Technique</strong></p>
+<ul>
+<li>來源：Swim Like A Fish（教練部落格）；語言：英文；年份：近年。</li>
+<li>連結（旋轉）：https://swimlikeafish.org/mastering-backstroke-rotation-drills</li>
+<li>連結（規則）：https://swimlikeafish.org/backstroke-usa-swimming-rules-to-technique-pipeline</li>
+<li>重點：長軸泳姿、肩胛骨限制與轉體必要性、四週旋轉訓練循環（並主張仰式約需 40 度、比自由式多約 10 度）；仰式出發／轉身／觸壁規則詳解。</li>
+</ul>
+</li>
+<li>
+<p><strong>Arena Swim Blog：Backstroke Start / Drills / Breathing 系列</strong></p>
+<ul>
+<li>來源：Arena（泳具品牌教學部落格）；語言：英文；年份：近年。</li>
+<li>連結（出發）：https://blog.arenaswim.com/us/training-technique-us/backstroke-start-drills/</li>
+<li>連結（10 drills）：https://blog.arenaswim.com/en/training-technique/10-drills-all-budding-backstroke-swimmers-should-try/</li>
+<li>重點：出發（握把、腳位、拱背入水、海豚腳）、10 個 drill、呼吸節奏；引用 USA Swimming 的「接近 30 度」轉體建議。</li>
+</ul>
+</li>
+<li>
+<p><strong>Rocket Swim Club：Backstroke Technique Breakdown</strong></p>
+<ul>
+<li>來源：Rocket Swim（教練 為前摩爾多瓦國家隊背景）；語言：英文；年份：近年。</li>
+<li>連結：https://rocketswim.com/backstroke-technique/</li>
+<li>重點：打腿源自髖屈肌與髖、寬度 12–18 吋、腳趾輕破水面、避免「腳踏車式打腿」；口訣「Small and fast, not big and slow」。</li>
+</ul>
+</li>
+</ol>
+<h3>規則權威來源</h3>
+<ol start="24">
+<li><strong>World Aquatics（FINA）Swimming Rules 與更新</strong><ul>
+<li>來源：World Aquatics（國際泳總）；語言：英文；年份：2023–2025 規則、2023 年 2 月 21 日生效的仰式終點規則更新。</li>
+<li>連結（規則 PDF）：https://resources.fina.org/fina/document/2023/01/04/65961a45-bde5-4217-b666-ca1f5dc2d1f0/1_Swimming-Technical-Rules.04.01.2023.pdf</li>
+<li>連結（SwimSwam 報導更新）：https://swimswam.com/usa-swimming-updates-rules-on-resubmergance-on-finishes-to-comply-with-world-aquatics/</li>
+<li>重點：SW6 仰式出發、15 公尺潛泳、轉身連續動作、仰臥觸壁；更新後的終點規則為「頭部通過 5 公尺標記後可完全沒入水（once some part of the head of the swimmer has passed the 5 metres mark immediately prior to reaching for the finish, the swimmer may be completely submerged）」。</li>
+</ul>
+</li>
+</ol>
+<h3>進階實證／生物力學（named sources）</h3>
+<ol start="25">
+<li>
+<p><strong>Ernest Maglischo《Swimming Fastest》(Human Kinetics, 2003)</strong></p>
+<ul>
+<li>語言：英文；年份：2003。</li>
+<li>重點：自由式打腿「下踢是無疑最具推進力的相位（undoubtedly the most propulsive phase）」，對應到仰式則是「上踢（upbeat）」為主要推進相位。仰式打腿生物力學的權威參考。</li>
+</ul>
+</li>
+<li>
+<p><strong>Shahbazi-Moghaddam：仰式手腳推進貢獻研究（ISBS 2007）</strong></p>
+<ul>
+<li>作者：Morteza Shahbazi-Moghaddam；來源：XXV ISBS Symposium 2007；語言：英文。</li>
+<li>連結：https://ojs.ub.uni-konstanz.de/cpa/article/view/437/377</li>
+<li>重點：仰式中手臂為主要推進來源、腿部主要用於身體穩定（原文：swimmers' kicking is mostly used for body stabilizing）；樣本數小 n=6，數字宜謹慎看待。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>Recommendations（建議：分階段可操作步驟）</h2>
+<p><strong>第 1 階段：建立平衡與放鬆（先求不沉、不歪）</strong>
+- 每次下水先練仰漂與扶牆推牆滑行，感受水平；用「額頭放水杯」練頭部靜止、視線朝上。
+- 打腿只求放鬆、由髖發力，腳踝放鬆、腳背挑水；先在岸邊坐姿練腳背挑水。
+- 陸上加入腳背／踝關節柔軟度伸展（跪坐壓腳背、ankle ABCs）。
+- 檢核門檻：能仰漂放鬆、髖腿不明顯下沉、單純打腿可前進 15 公尺不停 → 進入下一階段。</p>
+<p><strong>第 2 階段：加入轉體與划手</strong>
+- 用 tzuhsiang 的分解菜單：每踢六下轉肩一次 → 一手耳旁一手大腿轉肩出水 → 單手划 → 兩手交叉划。
+- 划手先用直臂建立水感與 11/1 點入水習慣；固定呼吸節奏（一手吸、一手吐）。
+- 檢核門檻：能連續仰式 25 公尺、不明顯蛇行、入水點在肩線 → 進入下一階段。</p>
+<p><strong>第 3 階段：用 drill 修正細節、進階抓水</strong>
+- 針對問題選 drill：蛇行→雙臂平行仰式；抓水淺→單臂仰式＋Kayak Drill；臀沉→6-kick switch、cup drill。
+- 進階練彎肘抓水、推水到大腿，可加搖櫓練水感。
+- drill 與正常游交替，不要只做 drill。</p>
+<p><strong>第 4 階段：出發、轉身、觸壁（若要進一步或比賽）</strong>
+- 先在水中練拱背蹬牆出發＋水下海豚腳（流線、不超過 15 公尺）。
+- 練 5 公尺旗判距、數划手次數、翻滾轉身（收膝近胸、連續划手啟動、蹬牆回仰臥）。
+- 熟悉仰臥觸壁與最新終點規則。</p>
+<p><strong>調整訊號（何時改變做法）</strong>
+- 若持續臀部下沉：回到第 1 階段檢查頭位與髖位，別急著加划手。
+- 若肩膀痠痛：檢查是否轉體不足導致直臂／越中線划水，增加轉體角度。
+- 若快速喘：檢查是否憋氣，改固定吸吐節奏。</p>
+<hr />
+<h2>Caveats（重要提醒與資料品質說明）</h2>
+<ul>
+<li><strong>部分中文資源為品牌／個人部落格</strong>（如黑貂 SABLE、tzuhsiang、巴哈姆特），技術內容大致正確且可操作，但非同儕審查來源，建議與 USMS、enjoy-swimming 等系統性來源交叉參照。</li>
+<li><strong>旋轉角度數字有分歧</strong>：USMS 教練建議 30–45 度；USA Swimming 顧問 Russell Mark 指出頂尖選手常每側不到 30 度、且「何時轉比轉多少更重要」；教練部落格 Swim Like A Fish 主張約 40 度（比自由式多約 10 度）。實務上「肩膀要露出水面、由髖帶動」比精確角度更重要。</li>
+<li><strong>上踢為主要推進相位</strong>的說法源自 Maglischo 對自由式下踢的原話之邏輯延伸（經 Wikipedia 整理），建議以《Swimming Fastest》原文為準。</li>
+<li><strong>手腳推進比例</strong>目前缺乏頂級期刊的單一明確數字；本文引用的 Shahbazi 研究樣本數小（n=6）、為研討會論文，方向性（手臂為主、腿部主穩定）可信，但確切百分比宜謹慎。The Race Club 的 Gary Hall Sr. 則認為仰式打腿推進角色相對較大，屬不同專家觀點。</li>
+<li><strong>規則以最新 World Aquatics 為準</strong>：仰式終點「5 公尺後可完全沒入水」的規則自 2023 年 2 月 21 日生效（USA Swimming 於 2023 年 3 月 10 日跟進），起因為 2022 布達佩斯世錦賽 Justin Ress 一度被判失格的爭議；15 公尺潛泳限制、仰臥觸壁等維持不變。台灣各級賽事（全中運、全大運等）採用仰式出發器等設備，實際比賽請以主辦單位公告與最新規則為準。</li>
+<li><strong>YouTube 教學影片</strong>（如「基礎仰式教學」燿宇教練、tzuhsiang 引用影片）為文字說明之外的動態補充，本文未逐一驗證影片內容，建議搭配上述文字資源使用。</li>
+<li>若有腰背舊傷或特殊健康狀況，仰式雖對腰背相對友善，仍建議先諮詢醫師或物理治療師。</li>
+</ul></div></details>
+<details class="card doc" id="doc-breast"><summary>蛙式：主教材（蛙式.md）</summary><div class="md"><h1>游泳蛙式教學與自學完整參考手冊（從初學到進階＋水中自救）</h1>
+<blockquote>
+<p>適合列印或存在手機、在泳池邊參考的可操作學習手冊。每個技術動作皆提供「動作要領／常見錯誤／修正練習」，並附中英術語對照與台灣為主的延伸資料連結。資料以台灣繁體來源為主，輔以國際權威技術觀點；時間以近年（2024–2026）與仍具參考價值的經典教學為主。</p>
+</blockquote>
+<h2>TL;DR</h2>
+<ul>
+<li>蛙式的核心口訣是「划手、換氣、踢水（收翻蹬夾）、滑行」，四階段配合原則為「先划臂後收腿、先伸臂後蹬腿、一次划臂一次蹬腿一次呼吸」。蛙式推進以腿為主：多方教學一致指出蛙式約「70% 靠腿、30% 靠手」（與自由式相反），蛙王 Adam Peaty 的教練團隊亦稱「約 70% 的力量來自腿部」；學術量測（HRMARS/IJARBSS 2011，以 IMAD 分析）則得手臂與腿部推進貢獻約 43.8% 對 56.2%——不論何者，結論都是「腿是引擎、手是換氣與方向的輔助」。</li>
+<li>初學者要能游超過 25 公尺，關鍵不是用力，而是「踢完蛙腳後低頭伸手滑行 1~2 秒、不憋氣（漂時吐氣、出水快吸）、換氣不抬太高」；最常見的錯誤是剪刀腳、划手過大、抬頭過高導致下半身下沉。</li>
+<li>水中自救（仰漂、踩水/蛙式踩水、水母漂、韻律呼吸、抽筋自解、著衣自救）與蛙式技術高度相關；台灣以教育部體育署「防溺十招／救溺五步」與「水中自救四招式」為官方框架，並以 110 年（2021）9 月 27 日函頒修正的《全國中、小學學生游泳與自救能力基本指標》五級標準作為分級目標。</li>
+</ul>
+<hr />
+<h2>Key Findings（重點結論）</h2>
+<ol>
+<li><strong>蛙式是四式中技術最複雜、換氣看似簡單其實最難的泳式。</strong> 因為換氣時身體重心不斷變化，屬於三維操作（平面、上下、前後）。台灣教練（如 BETERY 運動誌）普遍建議先學會自由式與仰式建立身體水平感，再學蛙式。</li>
+<li><strong>腿是引擎，手是方向盤與換氣輔助。</strong> 蛙腳四步驟「收、翻、蹬、夾」，關鍵在腳踝外翻（外八）勾腳板夾水；夾水是最大推進動力來源。</li>
+<li><strong>省力關鍵在滑行與吐氣節奏。</strong> 踢完蛙腳後保持流線型漂 1~2 秒再進下一循環；漂的過程要把氣吐掉，出水才能立即吸氣。</li>
+<li><strong>抬頭蛙、救生仰泳、蛙式踩水都是蛙腳的延伸應用</strong>，是開放水域與自救的核心技能。</li>
+<li><strong>自救優先順序：冷靜 → 仰漂/踩水保存體力 → 呼救等待救援。</strong> 台灣救生教育強調「救溺先自保」，不建議貿然下水救人。</li>
+</ol>
+<hr />
+<h2>Details（分章詳解）</h2>
+<h3>第一章　標準競技蛙式（平蛙）</h3>
+<h4>1-1 蛙式的四個階段（技術總覽）</h4>
+<p>一個完整蛙式循環分為四階段，中英對照：
+- <strong>划手（Pull）</strong>：雙手由前伸直，手掌微向外，向兩側外划到略寬於肩，屈肘抱水回收到胸前。
+- <strong>收手/呼吸（Breathe / Recovery）</strong>：抱水收手同時提肩抬頭換氣，雙手在胸前併攏。
+- <strong>蹬腿（Kick）</strong>：收腿→翻腳（腳掌外翻）→蹬夾水，雙手同時往前伸直。
+- <strong>滑行（Glide）</strong>：手腳伸直成流線型，利用慣性向前滑 1~2 秒。</p>
+<p>配合黃金原則：<strong>先划臂後收腿、先伸臂後蹬腿；一次划臂、一次蹬腿、一次呼吸</strong>（國立台灣師範大學教材、多家台港教練一致）。</p>
+<blockquote>
+<p>技術補充（國際教練觀點）：蛙式的划手與蹬腿並非「完全分離」，而是「有節奏的重疊」——划手先啟動，抬起上身時腿開始收（load），手往前伸的同時腳完成蹬夾（Swim Like A Fish 教練 4 步驟：Sweep-Lift-Above-Forward）。</p>
+</blockquote>
+<h4>1-2 初學階段（目標：游超過 25 公尺）</h4>
+<p><strong>漂浮與流線型（Streamline）基礎</strong>
+- 先練蹬牆漂浮：蹬牆後身體呈水平流線型，手夾耳、身體拉直。
+- 台灣教練口訣（SheepFold Swimmer）：踢完蛙腳「低頭、手掌貼合、手當破水點」降低阻力，讓蛙腳發揮最大效能；初學者蛙腳與蛙手速度比率建議約 9:1，蛙手是「為了換氣而划、不是為了前進」。</p>
+<p><strong>蛙腳（Whip/Wedge kick）分解練習</strong>
+- 陸上：坐姿或趴長椅，腳懸空練「勾腳板（鋤頭腳/勾腳）→外翻→蹬夾」。腳背向上勾起、腳尖朝外，感受小腿前側緊繃（巴哈姆特 shan6845 教學、Swimdodo 陸上踢腿）。
+- 水中扶邊：手扶池邊做「收、翻、蹬、夾」，四動作全在水面下完成，不要讓腳蹬出水面。
+- 抓浮板練蛙腿：注意不要蹬太高失去動力。</p>
+<p><strong>划手（小划手）</strong>
+- 現代蛙式主張「小划手」：划水不要太大圈，手肘收回貼近身體減少截面積。手的作用是換氣輔助，不是主要推進（SABLE 黑貂、BETERY）。</p>
+<p><strong>換氣時機</strong>
+- 在「壓水／抱水」期間抬頭換氣，由外划就開始準備抬頭。
+- 出水張口吸氣，完成吸氣配合手前伸把頭放回水中。
+- 不要憋氣：漂行時把氣吐掉，出水立即吸氣。</p>
+<p><strong>手腳配合練習流程（何巴巴教練法）</strong>
+- 練習1：一次划手＋換氣，接連兩下蛙腿，保持流線型漂 3 秒。
+- 練習2：一次划手＋換氣，接一下蛙腿，漂 3 秒。
+- 逐步縮短停頓，把「翻蹬夾」練成一氣呵成。</p>
+<h4>1-3 中階階段（姿勢修正、省力、增加距離）</h4>
+<ul>
+<li><strong>身體位置</strong>：多數人自以為水平，實際上半身高、下半身沉。要練「壓肩抬腰」讓臀部貼近水面，減少上下起伏（Swimdodo 重心練習：蛙腳踢出瞬間約 5~10 度往下踢增加臀部上浮動能）。</li>
+<li><strong>換氣不抬太高</strong>：頭抬越高腳越沉（翹翹板原理）。利用划手自然帶起上身完成吸氣後盡快回水面下。</li>
+<li><strong>節奏</strong>：踢完蛙腳心中默數兩秒再起身換氣，避免踢完馬上抬頭增加阻力（BETERY）。</li>
+<li><strong>小蛙（髖關節搖櫓）</strong>：膝蓋內八、腳踝外八，靠小腿與膝關節旋轉發力增加動力。</li>
+</ul>
+<h4>1-4 進階階段（速度、流線型、划頻配速、出發轉身）</h4>
+<p><strong>流線型（Streamline / Hyperstreamline）</strong>
+- 國際教練（The Race Club）指出：以下巴貼胸、雙臂夾頭、手腕交疊的「hyperstreamline」比一般競賽流線型阻力更低；其實測數據顯示，在 2.29 m/s 拖行速度下，一般競賽流線型比 hyperstreamline 多產生 11.6% 阻力，微彎肘的「superman」姿勢則多 14.3%。</p>
+<p><strong>划頻（Stroke rate）與配速</strong>
+- 蛙王 Adam Peaty 是「唯一同時突破 58 秒與 57 秒 100 公尺蛙式的選手」，並在 2019 光州世錦賽以 56.88 創百公尺蛙式世界紀錄（完成其「Project 56」）。
+- 依 Swimming World 分析（The Week 2017 轉述）：Peaty 在里約奧運「每 50 公尺以每分鐘 60 循環（cycles/min）的划頻起步，50 公尺後僅降到 55」，而多數對手起始更慢、掉速更多。The Race Club 進一步指出其祕訣是「快速的踢腿循環」——踢得快，就能把更多時間留在低阻力的滑行姿勢。
+- 進階觀念（給自學者）：不要一味放慢滑行，重點是「快手快腳、循環間維持動量」，用碼錶或節拍器監控划頻與配速。</p>
+<p><strong>海豚式起伏與出發轉身：蛙式 pull-out（划水下潛動作）</strong>
+- 規則（World Aquatics，前身 FINA 2017 SW 7.1）：出發與轉身後可做「一次完整划手到大腿＋在第一次蛙腳前一次海豚踢（蝶踢）＋一次蛙腳」後出水。
+- 標準流程（MySwimPro / 360swim / SwimOutlet）：蹬牆流線型滑行 → 一次海豚踢 → 雙手下壓划到大腿兩側 → 聳肩縮小體積 → 收手＋一次蛙腳出水，後腦先破水面。
+- 學術佐證（PMC/《The characteristics of the breaststroke pullout in elite swimming》）：分析 60 名世界級選手 150 趟，歸納出三種下潛技術（Fly-Kick First、Combined、Pull-Down First）；男選手多用 Combined，女選手多偏好 Fly-Kick First。
+- 常見錯誤：憋不住太早出水（失去下潛優勢）、多做一次海豚踢或蛙腳（比賽失格）、下潛時多踢一次自由式打腿（失格）。</p>
+<p><strong>進階分解練習（Drills）</strong>
+- <strong>2 Kick 1 Pull</strong>：兩次蛙腳配一次划手，強化滑行與腿部推進（可搭一次海豚踢學習 coupling）。
+- <strong>蛙手配海豚踢（pull with dolphin kick）</strong>：體會划手結束「往前爆發」的時機。
+- <strong>Sculling（搖櫓抓水）</strong>：手在胸前來回「抹蛋糕」感受抓水（early vertical forearm）。
+- <strong>直腿蛙腳踢腿</strong>：強調腳背屈與蹠屈，感受腳底推進（兩屆奧運選手 Mike Alexandrov 練法，動一動 don1don 譯介）。</p>
+<h4>1-5 蛙式腿：Whip kick vs Wedge kick</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>特徵</th>
+<th>適用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鞭狀腿/窄蛙</td>
+<td>Whip kick</td>
+<td>膝蓋較窄、小腿繞膝旋轉、阻力小效率高</td>
+<td>競技選手、進階者</td>
+</tr>
+<tr>
+<td>楔形腿/寬蛙</td>
+<td>Wedge kick</td>
+<td>膝蓋向外開較寬、動作清楚易懂</td>
+<td>初學者、兒童</td>
+</tr>
+<tr>
+<td>- Whip kick 對髖較有壓力、Wedge kick 對膝蓋壓力較大（Oshun Swim、STA 教材）。多數初學者先學 wedge，之後可調整為 whip。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>- 關鍵共通點：<strong>腳掌外翻（腳尖朝池壁兩側）當「槳」向後夾水，膝蓋帶動而非只靠髖。</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4>1-6 常見錯誤與修正</h4>
+<ul>
+<li><strong>剪刀腳（scissor kick / screw kick）</strong>：兩腳一上一下或一內一外不對稱，是最常見失格動作（US Masters Swimming、Swimming.org）。修正循序：陸上坐姿蛙腳→坐池邊蛙腳→仰躺蛙腳（手貼身）→俯臥水下 4~6 次蛙腳→俯臥全蛙腳。</li>
+<li><strong>划手過大</strong>：收手停頓、換氣不順。修正：改小划手、手肘貼身。</li>
+<li><strong>抬頭過高</strong>：下半身下沉、身體垂直。修正：利用划手自然帶起，眼睛看斜前下方（360swim 稱抬頭過高的「Mrs. Mayor style」是最常見毛病）。</li>
+<li><strong>手腳同時發力／未划完就踢腿</strong>：打亂節奏。修正：默念「划手、換氣、踢水、滑行」順序。</li>
+<li><strong>忽略夾水與滑行</strong>：沒力、打斷慣性。修正：夾水打直腳背、腳跟靠攏，滑行 1~2 秒。</li>
+<li><strong>蛙腳踢太寬</strong>：增加阻力。修正：收腳跟靠向臀部、膝略比髖寬即可。</li>
+</ul>
+<h4>1-7 訓練方法與課表建議（自學者）</h4>
+<ul>
+<li>分項熟練：先蛙腳（扶邊→浮板）→再蛙手→再配合→再全泳。</li>
+<li>每次下水暖身，預防抽筋（長泳前尤其重要，YouTuber 阿冬長泳建議）。</li>
+<li>距離漸進：15m→25m→50m→長泳。</li>
+<li>錄影自我檢查姿勢（沒有教練時特別重要）。</li>
+<li>範例菜單（適合已能游 25m 者）：暖身 200 自由式/蛙式輪替；技術 6×25 蛙腳（浮板）＋4×25 小划手；主課 8×50 全蛙（踢完滑 2 秒、算划手數）；drill 4×25「2 Kick 1 Pull」；收操 100 韻律呼吸與仰漂。</li>
+</ul>
+<hr />
+<h3>第二章　抬頭蛙（Head-up Breaststroke）</h3>
+<p><strong>動作要領</strong>
+- 眼睛保持在水面上以觀察前方，身體比標準蛙式略傾斜但要盡量趴平（下巴貼近水面、臀部略抬）。
+- 蛙腳「縮、開、夾」把力量放在夾水，其餘時候放鬆保持流暢（台北市水上救生志工協會廖彥呈教練示範）。</p>
+<p><strong>與標準蛙式差異</strong>
+- 頭持續露出、通常不戴蛙鏡；浮力較小較費力，不適合長時間；對比救生仰泳更方便定位（可確認離浮具或陸地多遠）。</p>
+<p><strong>應用情境</strong>
+- 救生接近溺者、開放水域觀察前方障礙、定位方向、長泳（泳渡日月潭常用）。</p>
+<p><strong>省力練習技巧（像一條魚 LikeAFish 蕉哥）</strong>
+- 口鼻可微入水，只在換氣時抬頭吸氣以增加浮力（初學約 3 秒換一次氣，胸部感受類似仰漂）。
+- 身體不要上下晃動，保持趴平；脖子酸可略降角度但避免形成 45 度以免增加阻力。
+- 抬頭蛙游不好通常跟仰漂沒學好有關——先鞏固仰漂。</p>
+<hr />
+<h3>第三章　仰式蛙式／反蛙／仰蛙（Inverted / Back Breaststroke）＋救生仰泳</h3>
+<p><strong>動作要領（反蛙泳，又稱蛙式仰泳，被視為「第五種救命泳姿」）</strong>
+- 仰臥水中，兩腿同時做蛙腳蹬夾（收腿、翻腳、蹬夾三環節相連，膝不露出水面）。
+- 兩臂經空中前擺入水、於體側同時向後划水到大腿旁再滑行。
+- 配合：兩臂空中前移時收腿翻腳；臂入水時蹬夾；蹬夾結束划水到大腿旁滑行。臉始終露出水面呼吸自然（空中移臂時吸氣、划水時吐氣）。
+- 與俯臥蛙式差異：俯臥蛙是「兩臂前伸後」滑行，反蛙是「兩臂划到大腿旁後」滑行。</p>
+<p><strong>救生仰泳（基本仰泳，台灣救生四式之一）</strong>
+- 由仰漂＋蛙腳＋大字划手組成；手划水不出水面，沿身體上舉再划到大腿旁。
+- 腿：膝蓋不動、小腿往後勾、翻腳掌伸腿夾水（正面蛙腳動作）。
+- 整體：縮腳時手上拂過身體，划水時腳伸出夾水，夾完漂一下再進下一次；一手配一腳。
+- 用途：救生員拖帶溺者最常用（雙手可空出托顎/托腋帶人）、長距離省力休息、自救。</p>
+<p><strong>練習方式</strong>
+- 先學好仰漂→加蛙腳→加大字划手；避免蛙腳踢太快手配合不上（LikeAFish、體育署救生員訓練心得）。</p>
+<hr />
+<h3>第四章　立泳／踩水（Treading Water，特別是蛙式踩水）</h3>
+<p><strong>四種踩水方式（台北市水上救生志工協會黎榮章、LikeAFish）</strong>
+1. <strong>蛙式踩水</strong>：身體直立、腳在水下踢蛙腳，最常用、最易學。
+2. <strong>剪式踩水</strong>：腳像剪刀來回擺動。
+3. <strong>腳踏車式踩水</strong>：腳像踩踏板不停向下踩。
+4. <strong>打蛋式踩水（eggbeater）</strong>：雙腳像打蛋器輪流畫圓刮水，最省力、定位最穩，但最難學。</p>
+<p><strong>蛙式踩水技巧</strong>
+- 腿：與蛙腳類似但收蹬幅度小、不蹬直不併攏，用腳內側與小腿內側向下蹬夾，尚未蹬直就開始下一次。
+- 手（搖櫓）：兩手掌併攏往內往外撥水畫「∞」字，手掌約 40 度斜朝下，向內拇指在上、向外小指在上；手指併攏但不過度用力。
+- 身體：不要露出太多（露頭即可），稍微前傾像坐姿。
+- 呼吸：蹬腿有一上一下，下時吐氣、上時吸氣避免嗆水。</p>
+<p><strong>持久省力原則</strong>
+- 動作要慢，慢才省力才持久。累了可換另一種踩水方式輪替，或改仰漂休息（運動筆記）。
+- 練習法（LikeAFish 三階段夾水）：趴岸邊做→手扶岸邊做→抱浮具做；建議在比身高低約 20~30 公分的池子練，太淺易踢地、太深易吃水。</p>
+<p><strong>與自救的關聯</strong>
+- 踩水做得好，手腳可獨立操作，手能空出來揮手求援、定位方向。是水中自救最該學會的技能（歐美教學常讓小孩先學立泳再學其他泳式）。</p>
+<hr />
+<h3>第五章　水中自救技巧（Water Survival / Self-rescue）</h3>
+<h4>5-1 仰漂（Back Float）——最重要的生存大招</h4>
+<ul>
+<li>原理（LikeAFish）：人體平均密度約 1.02，淡水 1.0、海水 1.03；躺著（胸腔朝上）比趴著省力。放鬆＋憋氣鎖住胸腔空氣即可漂浮。海水浮力較大，在海裡比泳池更容易漂。</li>
+<li>三種漂法（體育署）：大字漂（最常用最省力）、水平漂/一字漂（手舉頭兩側，重量前後平衡腳較易浮起）、垂直漂。</li>
+<li>秘訣：放鬆、吸滿氣後身體後躺挺胸看上方腰挺直、換氣快吐快吸不要等沒氣。</li>
+<li>起身法：水母漂起身法（收腿抱膝正轉再踩底）或推水起身法（雙手往身後推、身體前傾站直）。</li>
+<li>實例：曾有新北市 17 歲少女靠仰漂在海上漂流約 21 小時後獲救。</li>
+</ul>
+<h4>5-2 水母漂（Jellyfish Float）</h4>
+<ul>
+<li>深吸氣後臉向下埋入水中、手腳自然下垂（或抱膝）放鬆，背部露出水面如水母/龜狀，漂一段時間後抬頭換氣（中央大學梁衍明《水母漂自救法實施綱要》）。</li>
+<li>用途：脫鞋脫衣、抽筋自解時的過渡姿勢。</li>
+<li>注意（鳴人堂/LikeAFish 觀點）：若以「發生溺水須自救」為前提，海邊有浪時仰漂通常優於水母漂——水母漂頭在水面下不易判斷浪來時機、需頻繁換氣耗體力、不易觀察四周與呼救；但水母漂簡單易學，仍是應學的入門技巧。岩岸/消波塊落水情境則不適合仰漂待援。</li>
+</ul>
+<h4>5-3 韻律呼吸（Rhythmic Breathing）</h4>
+<ul>
+<li>「水裡吐、水面吸」：用嘴吸氣、鼻子（或口鼻）在水中吐氣，有規律地一沉一浮（LikeAFish、國立台灣師範大學體育運動大辭典）。</li>
+<li>動作：吸氣後雙手上舉、身體下沉緩慢吐氣（下沉約與頭同高、約 30 公分）；雙手下壓、身體上升口鼻出水吸氣。浮力不足可配合小蛙腳。</li>
+<li>注意：上浮動作不可過大，浮太高會沉太深形成惡性循環。</li>
+<li>每組建議做 5~10 次，能緩和心肺、放鬆肌肉。</li>
+</ul>
+<h4>5-4 抽筋自解</h4>
+<ul>
+<li>常抽筋部位：腳趾、小腿、大腿、手背、上臂、腹部。原因：寒冷、疲勞、肌肉受壓、缺氧、血液不流暢（中華民國水中運動協會）。</li>
+<li>自解方法：放鬆＋搓壓＋按摩；利用水中漂浮（水母漂）把抽筋部位拉直（如小腿抽筋伸直腿、用手將腳趾向上扳）。</li>
+</ul>
+<h4>5-5 著衣自救（著衣游泳／著衣解脫／衣物製浮具）</h4>
+<ul>
+<li>落水判斷：距岸近可直接游回；距岸遠或水性不佳先脫累贅衣物。</li>
+<li>脫衣順序：先外衣→鞋襪→長褲→襯衣，保持鎮定不亂撕扯。</li>
+<li>衣物製浮具（水中運動協會）：上衣扣緊釦子吹氣入衣形成氣泡；褲子紮起兩褲角、向褲中打水充氣、握緊褲腰利用漂浮。</li>
+</ul>
+<h4>5-6 台灣官方水域安全框架</h4>
+<p><strong>救溺五步：「叫叫伸拋划，救溺先自保」</strong>
+1. 叫：大聲呼救　2. 叫：呼叫 119/118/110/112　3. 伸：延伸物（竹竿、樹枝）　4. 拋：拋送漂浮物（球、繩、瓶）　5. 划：利用大型浮具划過去（船、救生圈、浮木、救生浮標）。強調由低風險到高風險，切勿貿然下水。</p>
+<p><strong>防溺十招</strong>（教育部）：①戲水地點合法要有救生設備人員 ②不做危險行為不跳水 ③湖泊溪流落差大格外小心 ④不落單注意同伴 ⑤下水先暖身不穿牛仔褲 ⑥不在水中嬉鬧 ⑦身體疲累不戲水 ⑧不長時間浸泡防失溫 ⑨注意氣象天候不佳不戲水 ⑩加強漂浮技巧、落水保持冷靜放鬆。
+（依教育部校安通報，暑假 7、8 月為學生溺水高峰，約占整年溺水事件數 40%。）</p>
+<p><strong>體育署「水中自救四招式」</strong>：拍打水面（雙手平舉向下拍水並呼救）、運用漂浮物（或脫衣物拋充空氣成浮具）、水母漂、仰漂。</p>
+<p><strong>教育部體育署《全國中、小學學生游泳與自救能力基本指標》（110 年 9 月 27 日函頒修正，配合 108 課綱，共五級；新增「著衣游泳」「著衣解脫」「岸上救援」三項技能）</strong>
+| 級別 | 游泳能力 | 自救能力 |
+|---|---|---|
+| 第一級 | 水中閉氣拾物 3 次、連續韻律呼吸 10 次 | 藉物漂浮 30 秒（可用浮板/浮球/救生圈，腳不落地）|
+| 第二級 | 蹬牆漂浮 3 公尺以上後站立、打水前進 8 公尺 | 水母漂（閉氣）10 秒 |
+| 第三級 | 游泳前進 15 公尺（換氣 3 次以上）| 水母漂 30 秒（換氣 1~2 次）、仰漂或立泳 15 秒（含）以上 |
+| 第四級 | 游泳前進 25 公尺（換氣 5 次以上）| 著衣仰漂或立泳 30 秒後游泳前進 10 公尺以上上岸 |
+| 第五級 | 游泳前進 50 公尺（含轉身，雙腳不著地）| 著衣仰漂或立泳 60 秒後脫除衣褲游 10 公尺以上上岸、拋送漂浮物 3~5 公尺 |</p>
+<hr />
+<h2>中英術語對照表</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>中文</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>蛙式／蛙泳／胸泳</td>
+<td>Breaststroke</td>
+</tr>
+<tr>
+<td>划手</td>
+<td>Pull</td>
+</tr>
+<tr>
+<td>抱水</td>
+<td>Insweep / catch</td>
+</tr>
+<tr>
+<td>收手回手</td>
+<td>Recovery</td>
+</tr>
+<tr>
+<td>蹬腿／蹬夾</td>
+<td>Kick</td>
+</tr>
+<tr>
+<td>滑行</td>
+<td>Glide</td>
+</tr>
+<tr>
+<td>流線型</td>
+<td>Streamline</td>
+</tr>
+<tr>
+<td>超流線型</td>
+<td>Hyperstreamline</td>
+</tr>
+<tr>
+<td>鞭狀腿（窄蛙）</td>
+<td>Whip kick</td>
+</tr>
+<tr>
+<td>楔形腿（寬蛙）</td>
+<td>Wedge kick</td>
+</tr>
+<tr>
+<td>勾腳板／鋤頭腳</td>
+<td>Dorsiflexion (flexed foot)</td>
+</tr>
+<tr>
+<td>剪刀腳／螺旋腳</td>
+<td>Scissor kick / Screw kick</td>
+</tr>
+<tr>
+<td>划頻</td>
+<td>Stroke rate / tempo</td>
+</tr>
+<tr>
+<td>配速</td>
+<td>Pace</td>
+</tr>
+<tr>
+<td>海豚踢／蝶踢</td>
+<td>Dolphin kick</td>
+</tr>
+<tr>
+<td>出發轉身下潛划水</td>
+<td>Pull-out / Pull-down</td>
+</tr>
+<tr>
+<td>抬頭蛙</td>
+<td>Head-up breaststroke</td>
+</tr>
+<tr>
+<td>反蛙／仰蛙</td>
+<td>Inverted / Back breaststroke</td>
+</tr>
+<tr>
+<td>救生仰泳／基本仰泳</td>
+<td>Lifesaving / Elementary backstroke</td>
+</tr>
+<tr>
+<td>立泳／踩水</td>
+<td>Treading water</td>
+</tr>
+<tr>
+<td>打蛋式踩水</td>
+<td>Eggbeater kick</td>
+</tr>
+<tr>
+<td>搖櫓（撥水）</td>
+<td>Sculling</td>
+</tr>
+<tr>
+<td>仰漂</td>
+<td>Back float</td>
+</tr>
+<tr>
+<td>水母漂</td>
+<td>Jellyfish / tuck float</td>
+</tr>
+<tr>
+<td>韻律呼吸</td>
+<td>Rhythmic breathing</td>
+</tr>
+<tr>
+<td>抽筋</td>
+<td>Cramp</td>
+</tr>
+<tr>
+<td>著衣游泳</td>
+<td>Swimming with clothes on</td>
+</tr>
+<tr>
+<td>抓水（早期垂直前臂）</td>
+<td>Early Vertical Forearm (EVF)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Recommendations（給自學者的分階段行動建議）</h2>
+<p><strong>階段一（第 1~4 週，目標：25 公尺）</strong>
+- 每次先暖身。先陸上練勾腳板→扶邊蛙腳→浮板蛙腳。
+- 練韻律呼吸與漂浮（水母漂、仰漂）建立不怕水與換氣基礎。
+- 加入小划手，用何巴巴「1 划手＋2 蛙腿＋漂 3 秒」流程。
+- 門檻檢核：能連續游 25 公尺換氣 5 次以上＝達體育署第四級游泳能力。</p>
+<p><strong>階段二（第 5~10 週，目標：省力長距離＋50 公尺）</strong>
+- 修正身體位置：練壓肩抬腰、換氣不抬高、踢完默數 2 秒。
+- 加滑行意識與 2 Kick 1 Pull drill。
+- 學抬頭蛙與蛙式踩水（開放水域與自救必備）。
+- 門檻檢核：能游 50 公尺含轉身＝達體育署第五級游泳能力。</p>
+<p><strong>階段三（進階，目標：速度與競技）</strong>
+- 練 hyperstreamline、pull-out（含一次海豚踢）、轉身。
+- 用節拍器/手錶練划頻與配速；sculling 練抓水。
+- 若目標泳渡日月潭等長泳：以抬頭蛙巡航＋踩水休息＋暖身防抽筋。</p>
+<p><strong>調整門檻（benchmarks — 何時該改做法）</strong>
+- 若換氣仍下沉→回頭修「抬頭過高＋憋氣」，先鞏固仰漂與韻律呼吸。
+- 若蛙腳沒動力→檢查腳踝外翻與夾水，回陸上勾腳板練習。
+- 若膝蓋痛→由 whip kick 調整為 wedge kick 或減量；剪刀腳反覆出現則回到「仰躺蛙腳」重建對稱。
+- 若追求速度但效率崩壞→參考 Peaty 觀念「快循環維持動量」而非拉長滑行，並以划手數/50m 監控（越有效率、循環動量越足，划手數應下降）。</p>
+<p><strong>自救安全底線（所有階段都適用）</strong>
+- 開放水域務必結伴、選合法有救生員場所、看氣象、暖身、不穿牛仔褲下水。
+- 遇險先冷靜仰漂/踩水保存體力再呼救；救人先自保用「叫叫伸拋划」，優先岸上手援/物援，切勿貿然入水。</p>
+<hr />
+<h2>參考資料來源（延伸閱讀）</h2>
+<p><strong>台灣／港教練部落格與教學文章</strong>
+- 像一條魚 LikeAFish（抬頭蛙、踩水、仰漂、水母漂、救生仰泳、韻律呼吸）：likeafish.com.tw
+- 游泳多多 Swimdodo（蛙腳陸上練習、蛙式重心練習）：swimdodo.com
+- BETERY 運動誌（精進蛙式 4 招）：mag.betery.com.tw
+- 動一動 don1don（蛙腳訓練、鐵人蛙式技術）：don1don.com
+- SABLE 黑貂（蛙式動作拆解攻略）：sableoptics.com
+- SheepFold Swimmer（蛙式滑行/破水點關鍵）：sheepfold-swimmer.com.tw
+- 好時光 Goodtime（蛙式換氣秘笈）：goodtime.com.tw
+- 運動筆記（學好仰漂與踩水自救）：running.biji.co
+- 何巴巴游泳池（手腳配合 4 技巧）：hopapapool.com
+- 國立台灣師範大學教材（蛙式）：web.ntnu.edu.tw
+- 巴哈姆特 shan6845（蛙式入門陸上分解）：home.gamer.com.tw</p>
+<p><strong>台灣 YouTube 教學影片</strong>
+- 「基礎蛙式教學」系列 EP3（踢水/划手/換氣組合）：youtube.com/watch?v=vYBr622TJVw
+- 「你的蛙式基礎踢水沒在前進」：youtube.com/watch?v=kx3JQbMykrs
+- 小澔游泳教學（蛙式腳夾水/划手/配合）：youtube.com/watch?v=UIjp0nvjSxQ
+- 阿冬（長泳蛙式 5 技巧、日月潭泳渡）：youtube.com/watch?v=UCZ-17G4TBY</p>
+<p><strong>台灣救生／官方單位</strong>
+- 台北市水上救生志工協會 TPEWISA（救生四式、五種救生游法、自救法之踩水）：tpewlsa.org.tw
+- 中華民國水中運動協會（水上自救與求生、著衣自救）：cmas.tw
+- 中華民國游泳救生協會：sta.org.tw
+- 教育部體育署（水中自救四招式、五級指標專頁 sa.gov.tw/PageContent?n=4098）：edu.tw、sa.gov.tw
+- 教育部「救溺五步、防溺十招」（游泳121）：sports.url.tw
+- 海巡署海巡季刊（自救四式圖解）：cga.gov.tw
+- 中央大學《水母漂自救法實施綱要》（梁衍明）：pe.ncu.edu.tw</p>
+<p><strong>國際權威技術</strong>
+- US Masters Swimming（蛙式完整指南、蛙腳、常見錯誤/trouble areas）：usms.org
+- The Race Club（pull-out 收尾與 hyperstreamline 阻力數據、Adam Peaty 快踢循環）：theraceclub.com
+- MySwimPro（蛙式划手/pull-out drills）：blog.myswimpro.com
+- SwimSwam / Swimming World（Adam Peaty 划頻與紀錄分析）：swimswam.com、swimmingworldmagazine.com
+- 360swim（蛙式常見 5 錯誤、pull-out 101）：360swim.com
+- Swim Like A Fish（蛙式時機 4 步驟）：swimlikeafish.org
+- Oshun Swim / STA（whip vs wedge kick）：oshun-swim.com、sta.co.uk
+- Swimming.org / The Swimming Expert（螺旋腳/剪刀腳修正）：swimming.org、theswimmingexpert.com
+- PMC/NIH（菁英蛙式 pull-out 技術特徵研究）：pmc.ncbi.nlm.nih.gov</p>
+<hr />
+<h3>Caveats（使用限制與提醒）</h3>
+<ul>
+<li><strong>文字無法取代下水練習與教練即時回饋。</strong> 蛙式屬三維動作，姿勢細節（尤其腳踝外翻、身體水平）建議搭配影片與錄影自我檢查，或找教練修正。</li>
+<li><strong>技術學派有分歧。</strong> 例如 whip vs wedge kick 何者較傷關節、pull-out 海豚踢的最佳時機，各家教練與研究看法不完全一致，本手冊已標示分歧處；請依自身身體狀況（尤其膝、髖、下背舊傷）選擇並循序漸進。</li>
+<li><strong>部分數據為特定情境量測值。</strong> 如「70% 靠腿」「43.8% 對 56.2%」「阻力多 11.6%」等來自不同來源與量測方法，數值僅供理解相對重要性，非絕對定論；蛙王划頻（60→55 cycles/min）與世界紀錄（56.88）為菁英選手數據，一般自學者不必以此為練習指標。</li>
+<li><strong>競賽規則會更新。</strong> Pull-out「一次海豚踢」等規定依 World Aquatics 現行規則，正式比賽前請再確認最新規則版本。</li>
+<li><strong>自救觀念以「保命等待救援」為最高原則。</strong> 水母漂與仰漂的優劣取決於現場情境（浪況、岩岸、離岸流），本手冊建議屬通則，實際仍須臨場判斷；救人務必「先自保」。</li>
+<li><strong>五級指標為節錄整理。</strong> 完整名詞定義與檢測細則請以體育署官方 PDF（110 年修訂版）與學校體育相關公告為準。</li>
+</ul></div></details>
+<details class="card doc" id="doc-fly"><summary>蝶式：主教材（蝶式.md）</summary><div class="md"><h1>蝶式（Butterfly）完全新手學習與精進參考資料</h1>
+<h2>摘要</h2>
+<ul>
+<li>蝶式是四式中技術門檻與耗體力都最高的泳姿；學習關鍵順序是「先波浪律動（蝶腰）→ 再海豚腿 → 加划手 → 最後才整合換氣」，切勿一開始就硬游全套動作。核心節奏是「一次划手配兩下打水」（2-kick-1-pull）。</li>
+<li>新手最常見的錯誤是「暴力蝶」（只靠雙手下壓把身體彈起、沒有蝶腰）、換氣抬頭過高導致下半身下沉、以及用膝蓋而非核心/髖發力踢水；矯正重點都回到「身體帶動、下巴收、髖部主導」。</li>
+<li>本文整理台灣與國際優質圖文＋影片教學（含皓鈞游泳課堂、燿宇的游泳學校、游泳私房話、運動視界火星教練、Effortless Swimming、Skills NT、MySwimPro、enjoy-swimming、U.S. Masters Swimming 等），並附循序漸進學習路徑與分解練習清單。</li>
+</ul>
+<h2>Key Findings</h2>
+<ol>
+<li><strong>蝶式該最後學，且要「拆開來」練。</strong> 台灣與香港教練普遍建議先具備自由式與蛙式基礎再學蝶式，因為蝶手結合了「蛙手的抓水」與「自由式的高肘推水」，蝶腰的換氣概念也近似蛙式。硬把手腳一起游只會「像溺水般掙扎」。</li>
+<li><strong>蝶腰（body undulation）是地基。</strong> 幾乎所有教材都指出：先練身體的波浪律動，再加腿、加手。發力核心在腰腹/胸口，由胸口下壓帶動全身像海豚般傳遞，不是用膝蓋踢水。</li>
+<li><strong>一個划手週期配兩下打水。</strong> 第一下在雙手入水/向後推水時、第二下在雙手出水/回手時。多數教材把第一下描述為主要推進、第二下用來把髖抬高幫手臂出水；不過菲爾普斯教練 Bob Bowman 現行主張兩下踢應「大小、力道相等，像跳繩一樣」——這是新手值得留意的觀點差異（詳見主題 3 與 Caveats）。無論如何，新手最常漏掉的正是「第二下」。</li>
+<li><strong>換氣要「借划手的力抬頭、下巴收、快進快出」。</strong> 依 Bob Bowman 在 SwimSwam《8 Tips for a Perfect Butterfly Stroke》的建議：「Swimmers should aim to pick their heads up for a quick breath right as the hands pass under the chest and abdomen during the pulling motion. Take that breath and then tuck the head back into a streamlined position.」他並強調「下巴貼著水面滑行」（chin rider，chin rides the water's surface）、追求貼近水面的「dry back」；不要用脖子蠻力抬頭看前方。</li>
+<li><strong>蝶式極耗體力、易傷肩背腰。</strong> 練習要以短距離（15–25 公尺）、多趟、充分休息為主，重技術不重速度；務必先暖身拉筋。</li>
+</ol>
+<h2>Details（分主題教學重點、常見錯誤與矯正、分解練習）</h2>
+<h3>主題 1：波浪／身體律動（Body Undulation / 蝶腰）</h3>
+<p><strong>教學重點</strong>
+- 身體俯臥，頭、胸、臀、腿有節奏地上下起伏，像海豚。發力樞紐在腰腹，由手臂/胸口起始，傳導到臀與下肢。
+- 波浪幅度越小越好（降低水阻）；動作是「壓胸（肩）彈腰」與「抬胸（肩）收腰」兩個階段連續循環。
+- 「壓胸彈腰」因為有腿部打水比較好做；「抬胸收腰」要靠腰把胸口往上帶，較難，需多練。
+- 岸上蝶腰伸展是有效的輔助；日本名將池江璃花子表示這是她最喜愛、也是讓蝶式游得好的祕密武器之一（她保持日本 50 公尺蝶式紀錄 25 秒 11／長水路）。</p>
+<p><strong>常見錯誤與矯正</strong>
+- ❌ 「膜拜」動作／身體像毛毛蟲蠕動：波浪幅度過大、吃水太深，阻力暴增。→ 縮小起伏幅度、貼著水面前進。
+- ❌ 只想著用腰用力扭：其實是肩→胸→腰的連續動作。→ 從胸口下壓引導。</p>
+<p><strong>分解練習（drills）</strong>
+- 陸上蝶腰伸展：雙手扶固定物，雙腳後退到最遠、頭壓低於手、臀部微翹（模擬蝶腰，同時伸展肩背）。
+- Head-Lead Body Dolphin（enjoy-swimming）：雙手貼體側，只用頭/軀幹/腿做波浪前進。
+- Hand-Lead Body Dolphin：雙手前伸做波浪律動。
+- 自由式踢水順勢加波浪：用自由式踢水創造「支撐點」，再順勢做蝶式律動。
+- FLOW drill（MySwimPro）：戴蛙鞋做全身波浪，體會從手到腳趾的滾動。</p>
+<h3>主題 2：划手（Arm Pull / Catch / Recovery）</h3>
+<p><strong>教學重點</strong>
+- 動作序列：雙手約肩寬、掌心先入水 → 向左右外側抓水 → 向後下方抱水/推水（類似鑰匙孔或直線後推）→ 推到大腿兩側 → 由肩膀帶動大臂出水 → 空中放鬆回手到前方。
+- 抓水起手要「寬」一點（比肩略寬），用背闊肌等大肌群發力，划得更有力也較不易傷肩。
+- 推水結束後手要確實出水，靠划手的加速度把手臂甩過水面。</p>
+<p><strong>常見錯誤與矯正</strong>
+- ❌「暴力蝶」：沒有蝶腰，只靠雙手下壓把身體彈起，划距只有約 1 公尺（正確蝶式約 3～5 公尺），效率差且易拉傷。→ 先確立蝶腰、讓身體因推水自然浮起。
+- ❌ 手臂僵硬：回手緊繃像機器人。→ 回手放鬆、順勢擺盪。
+- ❌ 入水後手往前下沉、拖水：造成換不到氣、不前進。</p>
+<p><strong>分解練習</strong>
+- 單臂蝶式（Single-Arm Butterfly）：一手前伸不動，另一手做完整蝶手，配兩下打水，側邊換氣；每 25 公尺換手。是練 catch、時機與左右對稱最經典的 drill。
+- 3-3-3 / 3右3左3雙 遞減：右手3下、左手3下、雙手3下 → 進階到 2-2-2、1-1-1，建立節奏。
+- 握拳蝶式（Fist drill）：握拳游，強迫用前臂/高肘抱水，提升水感。
+- Keyhole drill（Effortless Swimming）：sculling + 海豚腿，體會推水路線與推水—換氣時機。</p>
+<h3>主題 3：打水（Dolphin Kick / 海豚腿，含第一下與第二下時機）</h3>
+<p><strong>教學重點</strong>
+- 雙腿併攏、微微內八、腳背繃直；由腰/髖發力，大腿帶動小腿像鞭子一樣鞭打，膝蓋自然微彎（不要主動用膝蓋踢）。
+- 一個划手週期兩下打水，兩下時機：
+  - <strong>第一下</strong>：雙手入水/向後推水時往下踢，是主要推進、也把身體帶到波浪高點。
+  - <strong>第二下</strong>：雙手向前回復伸直/出水時踢（英文教練口訣 kick the hands out），幫身體滑行、把髖抬高、協助手臂出水。
+- <strong>力道大小有兩派說法</strong>：傳統教材（含多數台灣圖文）主張第一下重、第二下輕；但 Bob Bowman 主張兩下應「大小、力道相等」——「We ask swimmers to think of butterfly kicking as similar to skipping a rope（像跳繩）」。新手可先求「兩下都確實踢到、時機正確」，力道分配再依現場教練微調。
+- 向下踢與向上收都要用力（很多人只練「向下」那一下）。</p>
+<p><strong>常見錯誤與矯正</strong>
+- ❌ 只用膝蓋彎腳踢、在水面上踢空氣：沒有前進效益。→ 膝往下壓後做「甩腳」，靠核心與背部帶動。
+- ❌ 漏掉第二下打水：整支划手負擔都在手、髖下沉、節奏散掉。→ 專練「kick the hands out」的第二下。</p>
+<p><strong>分解練習</strong>
+- 扶邊固定打腿：手扶池邊，俯臥閉氣做海豚腿，感受腰腹發力。
+- 浮板打腿：抱浮板做海豚腿，先閉氣、再加抬頭呼吸，逐步增加距離。
+- 水下海豚腿（潛泳打腿）：雙臂貼體側或流線型，水下做海豚腿（少了空氣摩擦可踢更快）。
+- 側身海豚腿：體會上下踢皆發力。
+- 單下打水蝶式：整個划手週期只踢一下（推水結束、回手前那一下），專練第二下時機。</p>
+<h3>主題 4：換氣呼吸節奏（Breathing）</h3>
+<p><strong>教學重點</strong>
+- 借「向後推水」的力量把頭帶出水面，用嘴快速吸氣；吐氣可在抓水階段就開始（臉在水裡持續吐）。
+- 最佳吸氣時機（Bob Bowman）：雙手在推水動作中通過胸腹下方時，快速抬頭吸氣，然後把頭收回流線姿勢。
+- 下巴收、頭維持中立（眼睛看前下方），下巴貼著水面滑行（chin rider），只抬到嘴巴出水即可，不要「抬頭看風景」。
+- 吸完氣要趁身體還沒下沉、在回手前盡快把頭/上半身沉回水裡。
+- <strong>換氣頻率</strong>：新手可先每划一次換一次氣（每個週期換氣）比較好維持節奏；坊間常說「熟練後改每兩個週期換一次以維持流線」，但這並非硬性規則——Bob Bowman 在 ASCA 演說中明確反對硬套「every other stroke」，並指菲爾普斯因體型「每划都換氣」反而踢腿更有效率。建議以自己能維持穩定節奏與動作為準。</p>
+<p><strong>常見錯誤與矯正</strong>
+- ❌ 抬頭過高/停留太久：髖臀下沉、像石頭一樣掉下去。→ 下巴前滑一點點、快吸快回。
+- ❌ 用脖子蠻力抬頭：效率低又傷頸。→ 用推水的動力自然浮起。
+- ❌ 在水裡憋氣、出水才吐：來不及吸氣。→ 臉在水中就持續吐氣。</p>
+<p><strong>分解練習</strong>
+- 扶邊/浮板打腿＋抬頭換氣：先建立「打水—抬頭—回頭」節奏。
+- 蛙手＋海豚腿（butterfly kick + breaststroke arms）：蛙手在水下回手較省力，專門建立換氣與兩下打水節奏，再換回蝶手。
+- Front Kick hands by side（Effortless Swimming）：手貼體側踢海豚腿並抬頭吸氣，習慣抬頭時機。</p>
+<h3>主題 5：手腳協調整合（Coordination / Timing，2-kick-1-pull）</h3>
+<p><strong>教學重點</strong>
+- 完整一週期口訣：<strong>抓水＋第一下踢 → 推水＋吸氣 → 出水回手＋第二下踢 → 入水滑行</strong>。（英文教練常說 kick the hands in／kick the hands out。）
+- 「腿是節拍器」：腿不停地踢維持節奏，腿一停整個動作就散。
+- 手腳不要同時發力：踢腿與划手之間要有先後延遲，第一下踢先幫手臂/身體上來，才接著划。</p>
+<p><strong>常見錯誤與矯正</strong>
+- ❌ 手腳同時用力、節奏卡住：→ 放慢、用單臂蝶式或慢動作蝶式重建時機。
+- ❌ 在頭部出水後又亂踢一下：破壞節奏。
+- ❌ 重心轉換沒做出來：入水時臀部沒翹出水面代表重心沒轉到位 → 縮小蝶腰幅度、加快頻率、帶起速度後再加划手。</p>
+<p><strong>分解練習</strong>
+- 慢動作蝶式（Slow-Motion Butterfly）：50% 速度誇大時機，感受第一下讓胸下沉、第二下讓髖上升。
+- Body-Dolphin Butterfly（enjoy-swimming）：一個完整蝶式 + 一或多個 body dolphin，減少疲勞、專注時機。
+- Easy Butterfly：一趟開頭游幾下標準蝶式，動作一散掉就改 body dolphin 或自由式，維持好動作游更遠。
+- 2+2+2（MySwimPro）：右2＋左2＋雙2，由單臂過渡到全蝶建立節奏。</p>
+<h3>循序漸進學習路徑（新手建議順序）</h3>
+<ol>
+<li><strong>陸上</strong>：蝶腰伸展（扶固定物壓胸翹臀）、站姿模仿划手與波浪、趴在長椅上模仿踢腿。</li>
+<li><strong>水中波浪</strong>：Head-Lead → Hand-Lead body dolphin，先閉氣、再加抬頭換氣。（可先戴蛙鞋降低門檻）</li>
+<li><strong>海豚腿</strong>：扶邊 → 浮板 → 水下 → 側身，把「兩下打水」與髖發力練熟。</li>
+<li><strong>加划手（不換氣）</strong>：單臂蝶式、3-3-3，先在不換氣或側邊換氣下把 catch 與時機做對。</li>
+<li><strong>蛙手＋海豚腿建立節奏</strong>，再換回蝶手。</li>
+<li><strong>加正面換氣</strong>：慢動作蝶式抓「推水通過胸腹下方時吸氣」。</li>
+<li><strong>整合＋延長</strong>：Easy Butterfly／Body-Dolphin Butterfly，先 25 公尺、動作散了就休息或改自由式，逐步拉長。</li>
+</ol>
+<h3>安全與體力分配提醒</h3>
+<ul>
+<li>蝶式在四式中最耗熱量：據 arena swim 官方部落格，一位約 70 公斤（155 磅）者游蝶式一小時約消耗 774 大卡，「比同一人游自由式或蛙式多約 70 大卡」，且用到全身肌肉，非常耗體力。</li>
+<li>最易受傷部位：肩膀（力量、速度、活動範圍大）、背/腰、腳踝（大量海豚腿）。務必事前暖身拉筋。</li>
+<li>新手練法：以 15–25 公尺為單位、多趟、每趟間充分休息；技術優先於速度，動作一崩壞就停或改游自由式，避免帶著壞動作硬撐（既受傷又養成壞習慣）。</li>
+<li>蝶式頻繁在水面上下切換，建議用「絕對平面」蛙鏡以免折射造成視覺不適。</li>
+<li>有嚴重肩膀問題（如旋轉肌撕裂）者應避免蝶式的大幅度划手。</li>
+</ul>
+<h2>Recommendations（給正在上課的你）</h2>
+<ol>
+<li><strong>這堂到下堂課的重點</strong>：把 80% 時間放在「蝶腰＋海豚腿」，用扶邊/浮板/水下三種打腿 drill 建立波浪與兩下打水；還不要急著加正式換氣。</li>
+<li><strong>能連續做 8～10 個順暢的 hand-lead body dolphin</strong> 後，再進到單臂蝶式（每側 25 公尺）練 catch 與時機。</li>
+<li><strong>單臂蝶式左右都順、且能側邊換氣</strong>後，再用「慢動作蝶式」把正面換氣時機（推水通過胸腹下方時吸氣）加進來。</li>
+<li><strong>能游 15–25 公尺不散掉</strong>即達新手里程碑；之後用 Easy Butterfly／25 公尺多趟慢慢延長，並請教練或用手機側面錄影對照。</li>
+<li><strong>調整訊號</strong>：若換氣後髖下沉→下巴收更多、抬頭更低；若手臂出不了水→加強第二下打水並讓推水加速；若很快就累→縮短每趟距離、增加休息，別靠蠻力。</li>
+</ol>
+<h2>Caveats（資料使用注意）</h2>
+<ul>
+<li>影片頻道歸屬：皓鈞游泳課堂（張皓鈞 Ethan）為台灣成大出身教練，但其教學生涯主要在中國大陸（上海、北京），用語可能夾雜簡體慣用語，僅供動作示範參考。</li>
+<li>「蝶式總是拖水…兩個划手細節」該影片的頻道歸屬未能完全確認，請點進去自行確認來源。</li>
+<li>部分優質圖文為香港（何巴巴游泳池）或中國大陸（知乎、新浪）來源，用語與台灣略有差異，動作原理一致可參考。</li>
+<li><strong>專家觀點分歧</strong>：關於「兩下打水力道是否相等」與「換氣頻率是否該固定每兩划一次」，傳統教材與 Bob Bowman 的看法不同（見主題 3、4）。這屬正常的教學流派差異，請以你現場教練的指導為主。</li>
+<li>數據校正：池江璃花子保持的是日本 50 公尺蝶式紀錄（25 秒 11，長水路），非亞洲紀錄；熱量 774 大卡/小時以 70 公斤計，實際因人而異。</li>
+</ul>
+<h2>參考資料與影片連結清單</h2>
+<h3>台灣中文圖文</h3>
+<ul>
+<li>《蝶式怎麼游？最詳細完整教學》SABLE 黑貂（繁中/台灣）— 蝶腰、划手、打水、換氣、手腳配合＋安全提醒。https://www.sableoptics.com/blogs/%E9%81%94%E4%BA%BA%E6%8E%A8%E8%96%A6/108385</li>
+<li>《華麗蝶式翩翩飛舞 一次搞懂蝶腰、蝶腿》BETERY 運動誌（繁中/台灣）— 暴力蝶問題、蝶腰蝶腳發力、支撐點觀念。https://mag.betery.com.tw/butterfly-skill-2-tips/</li>
+<li>《進階蝶式游泳技術 掌握精準換氣減少失誤》BETERY 運動誌（繁中/台灣）— 重心轉換、臀部翹出水面、換氣與體能。https://mag.betery.com.tw/swim-butterfly-breath/</li>
+<li>運動視界《蝶腳，對於海豚的嚮往》火星游泳教練（繁中/台灣）— 蝶腳分解、出發水下踢 vs 游泳踢。https://www.sportsv.net/articles/89954</li>
+<li>運動視界《蝶式第二章，蝶式划手》火星游泳教練（繁中/台灣）— 划手六步驟分解。https://www.sportsv.net/articles/90104</li>
+<li>運動視界《泳池裡的焦點，蝶式最終章》火星游泳教練（繁中/台灣）— 手腳節奏、兩下打水時機、換氣時機、蝶腰拉筋。https://www.sportsv.net/articles/90230</li>
+<li>游泳多多《蝶式練習第一步 蝶式彈腰》（繁中/台灣）— 壓胸彈腰、抬胸收腰觀念＋影片。https://www.swimdodo.com/butterfly-swimming-dolphin-kick/</li>
+<li>游泳多多《蝶式的拉筋動作》（繁中/台灣）— 岸上蝶腰伸展（池江璃花子案例）。https://www.swimdodo.com/how-to-practice-fly-on-the-shore/</li>
+<li>Decathlon 迪卡儂部落格《不同泳式的呼吸技巧》（繁中/台灣）— 蝶式抬頭快吸、頭入水後連續吐氣。https://blog.decathlon.tw/you-yong-bu-tong-yong-shi-de-hu-xi-ji-qiao-ni-xue-hui-liao-ma</li>
+</ul>
+<h3>台灣／華語教學影片（YouTube）</h3>
+<ul>
+<li>燿宇的游泳學校（Royal Swimming Academy，台灣教練吳燿宇）『基礎蝶式教學』系列：</li>
+<li>ep1 蝶腰踢水 https://www.youtube.com/watch?v=ZTY1sp2TTjk</li>
+<li>ep2 做好蝶式划手的三個秘訣 https://www.youtube.com/watch?v=Qr39qNGpyf4</li>
+<li>ep3 蝶式踢水、划手組合 https://www.youtube.com/watch?v=-Jhkoy8PtZM</li>
+<li>皓鈞游泳課堂（張皓鈞 Ethan）《蝶式入門教學》播放清單（成大出身，主要於中國執教）https://www.youtube.com/playlist?list=PLJ8THFACLRT1VVXVEriBggxwS3wvJTYy3</li>
+<li>游泳私房話（剛哥，台灣）《蝶式：一般人常見的錯誤修正》https://www.youtube.com/watch?v=qhVdMsQvMRg</li>
+<li>《蝶式總是拖水、換不到氣或是不好前進，你可能沒注意到的兩個划手細節！》（UNIKI 鐵人游泳學院）https://www.youtube.com/watch?v=zegoCmtJLag</li>
+</ul>
+<h3>國際優質英文教學（圖文＋影片）</h3>
+<ul>
+<li>MySwimPro《How to Swim Butterfly for Beginners | 4 Steps》— 頭/身體、划手、打水、換氣四檢查點。https://blog.myswimpro.com/2021/09/21/how-to-swim-butterfly-for-beginners-4-steps/</li>
+<li>MySwimPro《The 5 Best Butterfly Drills》— FLOW、單臂、握拳、自由式打水加速等 drill。https://blog.myswimpro.com/2021/12/06/the-5-best-butterfly-drills-swim-faster-improve-technique/</li>
+<li>Effortless Swimming《How To Pull With Power In Butterfly》/《Two Drills For Better Butterfly Rhythm》— 划手力量與節奏 drill（Keyhole、Front Kick）。https://effortlessswimming.com/how-to-pull-with-power-in-butterfly/ ；https://effortlessswimming.com/two-drills-for-better-butterfly-rhythm/</li>
+<li>Skills NT（SkillsNT）《Butterfly Technique - Hands, Chest &amp; Knees》— 寬抓水、胸口帶動、膝蓋多彎。https://skillswimming.com/butterfly-technique/ ；影片 https://www.youtube.com/watch?v=7XD6WNLEyTo</li>
+<li>enjoy-swimming《Swimming Drills to Learn the Butterfly Stroke》系列學習路徑 — Head/Hand-Lead Body Dolphin、Slide to the Corners、Stoneskipper、Hip-Delay、Body-Dolphin、Easy Butterfly、One-Armed。https://www.enjoy-swimming.com/how-to-learn-to-swim.html</li>
+<li>U.S. Masters Swimming《Swimming Butterfly: The Complete Guide》與《Butterfly Kick》— 打水時機、耐力與受傷風險。https://www.usms.org/fitness-and-training/guides/butterfly ；https://www.usms.org/fitness-and-training/guides/butterfly/kick</li>
+<li>Sunsational Swim School《4 Butterfly Stroke Drills for Beginners》— 從水平漂浮到加打水/換氣的分階。https://www.sunsationalswimschool.com/blog/butterfly-stroke-drills-beginner</li>
+<li>Swim Teach《Butterfly Stroke Timing and Coordination》— 兩下打水與划手協調拆解。https://www.swim-teach.com/butterfly-stroke-timing.html</li>
+<li>arena《Improve Your Form With These 12 Butterfly Drills》/《One-arm butterfly》— drill 清單與熱量數據（774 大卡/小時）。https://blog.arenaswim.com/en/training-technique/10-drills-that-will-improve-your-butterfly/</li>
+<li>GoSwim《Butterfly - Timing / Second Kick / Drills》— 第二下打水教學。https://www.goswim.tv/lessons/723-butterfly-timing</li>
+<li>SwimSwam《8 Tips for a Perfect Butterfly Stroke》— 收錄 Bob Bowman 對換氣時機（chin rider）、兩下踢力道相等的觀點。（搜尋 SwimSwam butterfly Bob Bowman）</li>
+</ul>
+<h3>其他華語參考</h3>
+<ul>
+<li>何巴巴游泳池（香港）《蝶腳及蝶式分解動作》— 波浪傳導、手腳配合、肌群與體能訓練。https://hopapapool.com/%E8%9D%B6%E5%BC%8F/</li>
+<li>維基百科《蝶泳》— 歷史、規則、腿部動作要領。https://zh.wikipedia.org/zh-hant/%E8%9D%B6%E6%B3%B3</li>
+</ul></div></details>
+<details class="card doc"><summary>蝶式 附錄：01_蝶式真的很難嗎？這集教你怎麼華麗蝶腰踢水『基礎蝶式教學』ep1.txt</summary><div class="md"><pre class="raw">00:00 好，蝶式是不是很難呢？
+00:01 為什麼有些人會覺得
+00:03 蝶式游不起來，蝶不起來？
+00:07 那為什麼教學的流程裡面，
+00:10 自由式、仰式、蛙式、蝶式，
+00:12 蝶要放在最後一個呢？
+00:15 這一集，我們告訴你。
+00:31 哈囉大家好，
+00:32 歡迎回到耀宇游泳學校，
+00:34 我是耀宇教練。
+00:36 非常感謝大家，我們的訂閱數已經破一萬人了，
+00:39 所以我們特別為大家帶來蝶式的教學影片。
+00:43 好，今天的影片呢，我們特別請到我們的蝶后小杉教練，
+00:47 為我們做動作上的示範。
+00:49 這一集呢，我們先來說說蝶式的踢腳。
+00:52 那踢腳啊，簡單來說，
+00:54 他就是把自由式，兩邊自由式的腳合在一起看，
+00:59 就是蝶式的腳。
+01:00 但是呢，蝶式的腳，我們要由一個叫「蝶腰」的動作驅動。
+01:05 那簡單來說呢，你看一下，假裝這是一條繩子。
+01:08 那我現在啊，要讓這個繩子尾端的這顆球可以擺動，
+01:13 但是呢，我不需要去動球這裡，
+01:16 我只要呢，動上面這一段，
+01:18 球自然就會擺動。
+01:21 那蝶腰的原理也是，
+01:22 我現在呢，要踢我的蝶腳，但是呢，不是靠我的腳這樣乓乓乓乓，非常用力的踢，
+01:28 這樣踢呢，你只會讓你的水花四濺，效率很差，
+01:32 因為你需要踢腳靠你的腳來驅動你的身體。
+01:36 那所以怎麼做呢？
+01:37 我們會用上半身的這個擺動帶動蝶腰，再去結合你的蝶腳。
+01:42 好，那蝶腰怎麼做呢？
+01:44 你想像一下，你漂浮在水中的時候，
+01:47 你的胸口這邊，因為吸氣吸到肺，肺在胸口這裡對不對？
+01:51 你只要想像你的胸口輕輕的向下壓，然後再放鬆，讓水的浮力把你撐回來。
+01:57 在水裡只要做到額頭、胸口向下壓，水浮力撐回來，向下壓、水浮力撐回來，
+02:03 就可以驅動你的蝶腰，再結合你的踢腳。
+02:06 幫大家總結一下今天的重點，
+02:09 就是踢蝶腳呢，不是靠你的兩隻腳用力的踢、拼命的踢，
+02:14 而是需要靠一個蝶腰的動作來做驅動。
+02:17 好，那第二個重點就是蝶腰呢，
+02:19 很簡單，你只要想像胸口這邊在漂浮的時候，輕輕向下壓，
+02:23 你可以想像胸口，也可以想像額頭，或是胸口額頭兩個一起，
+02:27 輕輕向下壓，然後讓水的浮力再把你推回來，這樣就可以完成蝶腰了。
+02:32 好，那錯誤的動作呢，就是你的胸啊、腹啊都沒有動，
+02:37 只有你的膝關節以下，拼命的打、拼命的踢，
+02:40 然後造成水花四濺，然後前進又很慢，這就是錯誤的動作啦。
+02:44 以上就是今天蝶式踢腳的簡單介紹，
+02:48 如果喜歡我們的教學頻道，
+02:50 記得按讚、分享跟訂閱喔！
+02:52 我們下禮拜見，拜拜！</pre></div></details>
+<details class="card doc"><summary>蝶式 附錄：02_做好蝶式划手的三個秘訣！『基礎蝶式教學』ep2.txt</summary><div class="md"><pre class="raw">蝶式呢，顧名思義就是像蝴蝶一樣的泳姿。那蝴蝶呢在古今中外都是一個美麗的生物，所以我們今天呢，要用這美麗浪漫的故事來跟各位介紹蝶式的划手。
+游泳教學
+游泳體能訓練
+游泳動作技術
+游泳肌力訓練
+開放水域技巧
+耀宇的游泳學校
+各位好，歡迎回到耀宇的游泳學校，我是耀宇教練。今天這一集呢，我們來簡單介紹蝶式的划手動作。蝶式的划手呢，你只要記得三個動作：Hug、Heart、Angel wing。翻譯成中文呢，就是擁抱、愛心，還有天使的翅膀。
+看到上面三個名詞，是不是覺得很美麗呢？這個就是呢，蝶式划手簡單的幾個步驟。所謂 Hug 擁抱呢，就是在前面入水的時候呢，會有一個向內，好像跟別人擁抱這個動作啊。
+那 Heart 愛心呢，就是你的手滑到你的大概肩下胸下的時候，手會這樣好像有個愛心，但是當然你不用這樣碰在一起啦，只是很靠近。
+那 Angel wing 天使翅膀呢，就是當你在，這個我們蝶式叫飛起來的動作的時候，會做這個叫 Angel wing。
+這個 Hug 擁抱的部分啊，就是在前面我們所謂抓水的這個動作。好，抓水的時候啊，你就是想像你的，主要就是你的小手背、手掌，這樣子有壓到水的感覺。
+那再來呢，這個愛心呢，就是在比較中段，就是在胸下跟肩下的時候。那這個時候記得你的手肘的角度，大概成110的角度，像擁抱。
+好，再來呢，就向後推。好，向後推的時候啊，你不用像自由式這樣子貼到大腿旁邊，你稍微在這個外面一點點都沒有關係。網路上有人說大概在五點鐘到七點鐘的方向，大概這個概念。好，那 Angel wing 呢，就是這個回臂的動作啦。
+好，那錯誤的動作呢，就是你的手在後面這一段的時候呢，推得太後面。推得太後面之後啊，你要上來就會上不來了，就沒有辦法做這個 Angel wing。所以你的手啊，大概在大腿的旁邊，手就可以準備做，這樣叫 Angel wing。
+那你在水面上的動作呢，你會看到很多人是做這樣子大拇指入水，但是呢，通常我們成人的蝶式在做呢，你只要這樣子手掌就可以了，因為大拇指入水這個動作啊，你會讓你的這邊的肌肉呢，感到非常的緊繃，那距離游長的話呢，你就會覺得非常的疲勞。
+好，總結今天的蝶式划手，記得三個動作：Hug、Heart、Angel wing，擁抱、愛心、天使的翅膀。然後呢，記得你不要推得太後面，不然你的天使翅膀就會做不出來啦。
+以上就是今天的蝶式划手，如果喜歡我們的教學頻道，記得訂閱、分享加按讚哦。然後如果你有什麼樣的問題，記得都可以都在下面做留言哦。我們下禮拜見，拜拜。</pre></div></details>
+<details class="card doc"><summary>蝶式 附錄：03_蝶式踢水、划手，這樣組合起來就對了！『基礎蝶式教學』Ep3.txt</summary><div class="md"><pre class="raw">
+蝶式踢水、划手，這樣組合起來就對了！『基礎蝶式教學』Ep3
+
+好看過前面兩集的蝶式踢水跟划手之後呢，這一集教大家怎樣把蝶式的踢水、划手跟換氣呢，整個整合起來，就可以游出漂亮的帥氣的蝶式啦。在第一集的時候呢，我們有介紹到啊，很多人會覺得為什麼蝶式呢游不起來，蝶不起來？那其實呢，最關鍵、最關鍵，就是在所謂的Timing，時間點。就是呢你要在你可以上來的那個時間點，上來做換氣。如果在錯誤的時間點，錯誤的Timing，你當然就不上來，就會蝶不起來。好，那我們來講講這個Timing這個時間點，回顧到我們的第一集，假裝這是你的頭，這是你的腳，那你在踢蝶腳的時候呢，當你的手跟腳在下面時候啊，你的臀部會在最高點。好，那當你這個讓水的浮力把你的胸口向上推，等於放鬆的這個時期呢，好，你的腰、臀部會在最低點，手腳都在最高點。好，那所以藉由這一個特性啊，我們初學者在做蝶腰的時候啊，你可以做一個叫兩次踢腳、一划手，兩腳一手，就是當你在踢水的時候，這樣一，腳跟手最低，好放掉。二，然後在那個放掉的時間點做划手，這樣就是比較簡單可以做出蝶式的節奏。如果你想要你的蝶式呢，有點速度感呢，你就要讓你的踢腳跟划手做一些調整，簡單說呢，就是你這個Hug擁抱的這個階段呢，做一次踢腳，然後呢到後面準備Angel wing的時候呢，因為你的身體是在一個呈現一個向上上升的一個階段，在這個時期再加一個踢腳，讓你有一個衝力可以衝出水面。那吸完氣之後呢，再讓你身上的體重，身上的重量，俯衝入水。蝶式的換氣呢，跟蛙式一樣，就是跟手結合在一起，當你呢，做出這個，手推到後面的時候，身體浮出水面的這個同時呢，就是在吸氣了。好，吸完呢，就是Angel wing，然後入水。來錯誤動作呢，就是講到剛剛這個蝶腰的動作特性，當你的腳跟手在最低點的時候啊，你的臀部、你的腰是在最高點，那你如果想要在這樣的姿勢能夠上來，那當然就是上不來啦，所以呢這個Timing很重要。好，總結今天的重點呢，就是對的Timing、對的時間點很重要。如果你呢，是在這個腰部在最高、手腳在最低的這個時間點，想要上來吸氣，那一定就是上不來啦。好，以上就是今天的蝶式手腳配合的簡單介紹啦。如果喜歡我們的教學頻道，記得訂閱、分享加按讚喔。我們下禮拜見，拜拜。</pre></div></details>
+<details class="card doc"><summary>蝶式 附錄：03_蝶式入門教學#3】解鎖「第五種泳姿」水下海豚腿，彈腰踢水技巧再提升！｜皓鈞游泳課堂.txt</summary><div class="md"><pre class="raw">大家好，我Ethan张皓钧，今天我们就要把浮板拿掉，用身体的感觉去在水中做蝶泳踢水。那现在就让我们一起开始吧。
+上一次的浮板练习大家应该都还记得吧？如果在使用浮板的情况下，踢水前进已经很习惯了，那今天我们开始练习不拿浮板的蝶泳腿，对你来说应该也很容易。
+第一个练习，就要保持流线型的姿势。在水中以潜水的方式去体验像海豚般踢水的波浪感。我们用双手夹紧耳朵，视线的话就固定在池底。从腰部弓背抬腿开始像波浪般踢水。这时候臀部下沉，腿和上半身就会随之往上浮，而当脚背压水向下踢的同时，手臂跟胸部在这个时机点顺势往前压，臀部会自然的上抬，用这样的动作反复去带动身体起伏，用上半身去带动下半身鞭打的动作，感受让身体犹如过水中前进的感觉，出发没有气的时候就随时停下来休息。
+一方面这个动作少了浮板，一方面又是在水下，你可以有更大的空间去上下摆动及延展你的动作。
+第二个动作呢，我们要学着像海豚一般的跳跃，让全身体验大波浪形的动作，就好像个拱门的形状。跃入水中之后，手指慢慢开始上浮，我们要感受全身变成一个波浪的形态，上半身开始往上扬，整个身体呢就好像一个U字形的感觉。我们按照指尖到头的顺序浮出水面，接着再吸一口气，反复练习这个动作。我们在出发前呢可以先确定我们的入水点，先往前面看，这个时候我们身体往入水点的地方跳跃，会比较好做出流畅的动作哦。
+第三个练习呢，我们开始要做一个比较难的练习啦，那就是我们侧身的蝶泳腿。我们将身体侧向一边，只伸出身体朝下的那一只手，然后试看看以这样的方式，头在水面保持呼吸，一边做踢水，这样的方式比较能够感受向上和向下摆动踢水的力度。确保你在踢的过程中，前后踢的力量大概是一样的。因为你的手放在前面，我们必须要维持一条直线的前进，手往前伸直的时候，我们要去感受前面的水流，感受手臂是往身体的前面压着。那我们要记得，要稳定的摆动我们的双腿，保持我们的核心绷紧，看看自己能不能以直线的方式前进，对于腹肌也会有很大的锻炼哦。
+好啦，这就是今天所有的内容，如果你觉得我的内容还不错的话，记得帮我一键三连，我们下期再见啦，拜拜。</pre></div></details>
+<details class="card doc"><summary>蝶式 附錄：05_【蝶式入門教學＃5】蝶式划手老是拖泥帶水？用這三個動作讓自己出水飛起來！｜皓鈞游泳課堂.txt</summary><div class="md"><pre class="raw">00:00 哈囉大家好，我是Ethan張皓鈞。我們上一集教到了蝶泳的水下的抓水跟推水。那這一集呢，我們就要教怎麼樣推完水之後，我們的在水面上像蝴蝶一樣，回到身體的錢。回到身體的前面。那讓我們一起開始吧。
+00:19 第一個練習呢，我們試試看陸上的站立滑手，站在陸上就能夠專注的在手臂的滑手，還有回手復位的動作，正確的學會蝶泳的擺臂哦。一開始我們兩手先往上伸直，將手臂帶到胸部的前方，記得骹肘要抬得比小臂要高。然後要往大腿推直到手肘伸直。這時候我們注意一下回手的感覺，我們 要從肩胛骨向後擠壓開始，然後手要大幅的向上擺動，讓手臂回到頭的上方。
+00:58 第二個練習，我們在淺水區開始做水中的站立滑水，配合著踢水的節奏，一邊在泳池跳，對將來要找準蝶泳手出水跟踢水配合的時間點很有幫助。首先原地跳兩次為一組，第二次可以跳得更高點，第二次的時候我們同時要在水中轉手，可以體會推水的阻力。往胸部方向推動時，記得還是要保持高肘。之後水用力往後一口氣推出。
+01:33 為了要確實抓到水，一定要放鬆手掌，而手指輕輕地打開就可以了。讓手指穿出水面回到水上，這時候我們肩胛骨一樣大幅的轉動，手繞環恢復到前方的位置。可以把這個想像成一個比較好玩遊戲來進行。反覆跳20次，我們滑手就能夠感受到水的阻力。不僅能夠讓手臂變得更結實，也可以順便練習雙手在身體上方回來感覺喔。
+02:07 第三個練習，我們要著重做手部的回收復位。如果說蝶泳手回來的時候一直拖泥帶水的，會很嚴重的影響到速度。所以這個練習務必要多做哦。一樣先站在淺水池當中，然後雙手放在身體兩側，這個時候我們把腰彎起來，讓胸部能夠進入水中。當肩膀還有頭露出水面的時候，要頭部看著前方大概二十公分的地方。開始迴避的時候，我們低頭把臉放到水中，同時燈池底將自己向前推。雙手回到肩膀前方伸直滑行，直到停下來為止。接著就站起來重複這個練習。
+02:49 好啦，這就是今天所有的內容，我是Ethan張皓鈞，記得訂閱我的頻道，再幫我一鍵三連哦。我們下期再見啦。拜拜。
+03:00 如果你想要及時的看到下一期的內容，現在就點擊畫面左上角的頭像，訂閱及打開小鈴鐺哦。我們下次再見，拜拜。</pre></div></details>
+<details class="card doc"><summary>蝶式 附錄：06_【蝶式入門教學#6】 踢水、划手節奏2口訣　手腳配合更省力輕鬆！｜皓鈞游泳課堂.txt</summary><div class="md"><pre class="raw">00:00 哈喽大家好，我是Ethan张皓钧。上一集我们完成了完整的蝶泳划臂，这一集终于要把蝶泳手和腿搭在一起了。离蝶泳的完整配合只差呼吸就搞定！现在就让我们一起开始吧！
+00:17 （音乐）皓钧游泳课堂 ETHAN SWIM
+00:30 （音乐）订阅 Subscribe
+00:36 蝶泳入门第5集回顾。上一集我们分享到推水之后，手臂从水面上方往身体前方做回手复位的动作。今天第一个练习，呢，就要开始结合了我们踢水还有完整的划手。
+00:51 蝶泳入门第4集回顾。那大家还记得之前我们做过只有推水和踢两下腿的练习吗？？现在我们就在这个基础上增加水面手臂的复位，完成手臂的所有步骤。
+01:03 在结束推水的时候，我们要将双臂开始从水面上向外扫水回到身体的前方，直到双手跟双臂回到前侧，然后继续直到没气就停下来，站起来呼吸再进行一次。
+01:19 我们也可以使用呼吸管来做这个动作，让脸可以一直在水里面，就可以不用一直停下来换气，刚开始双臂稍微的带点水也是没有问题的。在回手的时候尽量把肩膀骨往后夹，让手臂多少能够在水面上上去经过，就比较不会有阻力。
+01:37 目标：25米x8
+01:40 练习2：单臂划手不换气。第二个练习我们做单臂的划手不换气，把注意力集中在单臂，就能更好的掌握划手还有踢水的时间点。如果划手跟踢水的时间点出错，其实不管怎么游都很难游出蝶泳的样子。我们用一、二、一、二的节奏来踢水摆动，然后等到第二次的踢水，手臂才做回手复位的动作。
+02:05 目标：25米x8
+02:08 练习3：双臂划手不换气。先用一只手开始在憋气的范围内持续进行这个动作，等到练完右手之后再换左手。第三个练习，习惯了我们单臂划手不换气，我们当然要改用双臂划手不换气的动作，更进一步的学习划手跟踢水的时间点，让动作更接近正统的蝶泳。
+02:31 一样我们在把抓到的水往胸部移动的时候，去做第二次的踢水，一样按照一、二、一、二的节奏，带动手臂的划水动作。在我们推水打第二下腿的时候，记得头部要稍微缩下巴，整个身体才会更好的去做回手的动作哦。
+02:51 好啦这就是今天所有的内容，我是Ethan张皓钧，请点赞、收藏、投币、转发，如果你还能留言和关注，那真的是对我最大的鼓励，谢谢大家，我们下期再见！拜拜！
+03:07 皓钧游泳课堂 精品视频每周更新 (IG: ETHANZHANG190, 微博: 张皓钧ETHAN, FB: 张皓钧 ETHAN ZHANG, WeChat: HAOtoswim)</pre></div></details>
+<details class="card doc"><summary>蝶式 附錄：07_【蝶式入門教學#6】換氣、踢水、划手配合，男人寬肩肌肉練成！｜皓鈞游泳課堂.txt</summary><div class="md"><pre class="raw">hello你好，我是Ethan张皓钧。上一节课我们讲到了怎么做手腿的配合，这一期我们就要把换气给加上去，让你学会更好的去做手、腿、换气，三个搭在一起的配合。现在就让我们一起开始吧。皓钧游泳课堂，Ethan Swim。订阅 Subscribe。第一个练习，我们来做海豚式潜水加呼吸。一开始趴在水中，然后进行一次的踢水。之后我们把身体一样潜到水里面，在手部推水跟踢第二下腿的同时，顺势头部出水吸口气。吸完气后记得马上收下巴低头，把整个脸回到水中。这个时候腿不动，单纯的把手沿着身体回到前方伸直。之后再反复动作。第二个练习，我们用蛙泳手来替代蝶泳的划手。模拟踢水、划手和呼吸的时间点。因为蝶泳是从蛙泳衍生出来的，所以呼吸跟蛙泳其实差不多。记得我们第一次的踢水会轻一点，第二次的踢水会重一点。我们要在第二次踢水的时候配合划手和呼吸。第三个练习，我们要单臂的蝶泳手，但是这一次我们要跟上一季不一样，要搭配换气。更要记得保持我们身体笔直。心中默数一、二、三的节奏，做第三次踢水的时候，要配合单臂划手跟呼吸。在第二下的时候，我们伸直胳膊在水中去伸展身体，趴着往前压胸。先用3踢水能够给自己更多时间去做呼吸的配合练习。习惯了之后我们就可以开始用两踢水一呼吸，来模拟蝶泳原本的节奏了。好啦，这就是今天所有的内容，我是Ethan张皓钧，请点赞、收藏、投币、转发。如果你还能留言和关注，那真的是对我最大的鼓励。谢谢大家，我们下期再见，拜拜！皓钧游泳课堂，精品视频每周更新。Instagram：ETHANZHANG190，新浪微博：张皓钧ETHAN，Facebook：张皓钧 ETHAN ZHANG，微信：HAOtroswim。</pre></div></details>
+<details class="card doc"><summary>蝶式 附錄：蝶式.txt</summary><div class="md"><pre class="raw">
+蝶式是一種由蛙泳演變而來的高難度泳姿，以雙臂同時划水、雙腿海豚式打水及身體波浪動作為特徵。
+
+
+蝶式是一種由蛙泳演變而來的高難度泳姿，以雙臂同時划水、雙腿海豚式打水及身體波浪動作為特徵。
+歷史與命名
+蝶式，又稱蝶泳或海豚泳，最早由蛙泳演變而來，目的是提高游泳速度。1933年首次在比賽中出現，1952年第15屆奧運正式納入比賽項目。因雙臂在空中同時前移的動作像蝴蝶振翅，故稱為「蝶式」。 
+
+
+技術特點
+手臂動作：雙臂同時、對稱划水，入水點約與肩同寬，手掌先入水，沿胸口抱水至大腿兩側，再由肩帶動手臂出水回到前方。划水時手和前臂內旋並向側下方抓水，以增加推進力 。
+ 
+腿部動作（蝶腳）：雙腿併攏，利用腰部、臀部、大腿、小腿及腳掌順序發力，形成海豚式打水。下踢時臀部上提，隨後雙腿上抽準備下一次下踢 。
+ 
+。
+身體波浪（蝶腰）：蝶式核心在於「蝶腰」，以腰部為中心帶動上下波浪式動作，從胸腹到臀部再到腿部，減少水阻並提高推進效率。身體波浪動作需柔軟且有力，協調手臂與腿部動作 。
+ 
+換氣技巧：蝶式與蛙式一樣做正面換氣，需在身體上浮時吸氣，利用划水推進力將肩部浮出水面，然後迅速低頭入水，保持波浪節奏 。
+ 
+難度與學習建議
+蝶式對核心肌群、肩背、腰腹及腿部肌力要求高，耗氧量大，對初學者來說是四種泳姿中最困難的。建議先熟練自由式、仰式及蛙式，並單獨練習海豚打水，再逐步加入划手與換氣動作。蝶式動作不穩定或肩背不適時應充分暖身或休息，避免運動傷害。 
+ 
+
+蝶式與其他泳姿比較
+速度：自由式 &gt; 蝶式 &gt; 仰式 &gt; 蛙式
+耗力：蝶式 &gt; 自由式 &gt; 蛙式 &gt; 仰式
+特點：蝶式推進力大，但連貫性較自由式差，需全身協調 。
+ 
+掌握蝶式的關鍵在於核心帶動、手臂同步、腿部海豚打水及身體波浪節奏，持續練習可提升速度與效率，並減少肩背及腰部負擔。</pre></div></details>
+<details class="card"><summary>資料來源清單（未收錄的檔案）</summary><p class="hint small">收錄 15 個檔案；未收錄 4 個，原檔都還在資料夾裡。</p><ul class="plain small"><li>自由式/新增 文字文件.txt（與其他檔內容重複）</li><li>蝶式/皓鈞游泳課堂/01_【蝶式入門教學#1】在岸邊輕鬆練踢水，看完這部影片更能游得像海豚！｜皓鈞游泳課堂.txt（空檔 0 位元組）</li><li>蝶式/皓鈞游泳課堂/02_ 【蝶式入門教學#2】浮板踢水的3個練習，輕鬆做出蝶腰曲線！｜皓鈞游泳課堂.txt（空檔 0 位元組）</li><li>蝶式/皓鈞游泳課堂/04_ 【蝶式入門教學#4】水下手部動作分解2步搞定，划手，踢水輕鬆配合！｜皓鈞游泳課堂.txt（空檔 0 位元組）</li></ul></details>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+const WARM={t:'陸上暖身：肩膀繞環、踝關節（跪坐壓腳背）、蝶腰伸展（做法見「陸上伸展」分頁）',min:10};
+const COOL={t:'收操：放鬆游 + 伸展 + 填寫練習日誌',min:10};
+const STAGES=[
+{name:'波浪與踢水期',
+ focus:['蝶式：水下海豚腿＋蝶腰（胸先下沉，髖再帶起）','仰式、自由式踢水：從髖發力、腳踝放鬆，不是用膝蓋踢','所有泳式：頭在水中持續吐氣（鼻吐嘴吸），不憋氣'],
+ menu:[WARM,
+  {t:'水中熱身：自由式／蛙式輕鬆游，合計 100 公尺（放鬆、持續吐氣）',min:5},
+  {t:'池邊吐氣練習：左右各 5 次「水中吐氣 → 轉頭吸氣」',min:5},
+  {t:'蝶式 body dolphin：扶邊 → 浮板 → 水下，每組 8–10 個，做 4–6 組（可戴蛙鞋）',min:20},
+  {t:'自由式踢水：超人漂（雙手夾耳）或扶板，25 公尺 × 4',min:12},
+  {t:'仰式踢水：抱浮板 → 一手耳旁一手大腿，25 公尺 × 4（腳趾剛觸水面、膝蓋不破水）',min:13},
+  {t:'串接：蛙式 25 公尺 × 2，保持手感與滑行',min:10},
+  {t:'請教練看一次蝶腰或踢水，記下回饋',min:15},COOL],
+ gate:['蝶式能連續做 8–10 個順暢的 hand-lead body dolphin','仰式、自由式打腿腳不露出水面、膝蓋不破水','能不憋氣，連續做 5 次水中吐氣＋轉頭吸氣'],
+ ask:['我的海豚腿，胸和髖的時機對嗎？','我的仰式、自由式踢水，是不是膝蓋彎太多或腳踝太硬？','蛙鞋要練到什麼程度再脫掉？']},
+{name:'單手蝶式期',
+ focus:['蝶式：單臂蝶式（左右各 25 公尺），先用側邊換氣','口訣：抓水＋第一下踢 → 推水＋吸氣 → 出水回手＋第二下踢 → 入水滑行','仰式、自由式：用 drill 修正身體轉動（6-kick switch、側踢 6-1-6）'],
+ menu:[WARM,
+  {t:'水中熱身 100 公尺 + body dolphin 回顧 4 組',min:10},
+  {t:'單臂蝶式（另一手放前方）：每側 25 公尺 × 2',min:20},
+  {t:'2+2+2：右手 2 下、左手 2 下、雙手 2 下，25 公尺 × 2',min:10},
+  {t:'側邊換氣練習（不抬頭，嘴角出水即可）',min:10},
+  {t:'仰式 6-Kick Switch（踢六下再換邊）25 公尺 × 4',min:12},
+  {t:'自由式 側踢 6-1-6 25 公尺 × 4',min:12},
+  {t:'蛙式 25 公尺 × 2：踢完低頭伸手滑行 1–2 秒',min:8},COOL],
+ gate:['單臂蝶式左右各 25 公尺都順，腿像節拍器不停','2+2+2 不卡住','側邊換氣時髖部不下沉'],
+ ask:['我的手入水點與抓水位置對嗎？','第一下與第二下踢的時機，可以慢動作示範嗎？']},
+{name:'正面換氣期',
+ focus:['蝶式：慢動作蝶式，推水通過胸腹下方時吸氣；下巴收、低頭出水','Body-Dolphin Butterfly：一個完整蝶式 ＋ 一到多個 body dolphin，降低疲勞','動作一散就停：改 body dolphin 或自由式，不帶壞動作硬撐'],
+ menu:[WARM,
+  {t:'水中熱身 100 公尺 + 單臂蝶式左右各 25 公尺',min:15},
+  {t:'慢動作蝶式（約 50% 速度、誇大時機），15–25 公尺 × 4',min:20},
+  {t:'Easy Butterfly：開頭游幾下標準蝶式，散掉就改 body dolphin，25 公尺 × 4',min:20},
+  {t:'仰式、自由式：維持踢水與轉動，各 25 公尺 × 2',min:10},
+  {t:'蛙式 25 公尺 × 2，練滑行與不憋氣',min:8},
+  {t:'請教練看正面換氣（抬頭高度、下巴位置）',min:10},COOL],
+ gate:['蝶式正面換氣能游 15 公尺不站起來','能游到 25 公尺（可用 Easy Butterfly 或 body dolphin 補）','換氣後髖部不下沉，手臂能順利出水回收'],
+ ask:['我換氣時抬頭的高度與下巴位置要改嗎？','我適合每划都換氣還是隔一划？（各流派不同，以教練為準）']},
+{name:'四式串接期',
+ focus:['依上課順序：自由式 → 仰式 → 蛙式 → 蝶式，各 25 公尺','分三級：每式間休息 30 秒 → 15 秒 → 連續不休息','蝶式放最後最耗體力；散了就用 Easy Butterfly 完成，不硬撐'],
+ menu:[WARM,
+  {t:'水中熱身 100 公尺 + body dolphin 4 組',min:10},
+  {t:'每式單項回顧：各 25 公尺（挑最弱的那一式多游一趟）',min:15},
+  {t:'四式銜接練習：請教練示範每式之間的觸壁與換姿勢',min:15},
+  {t:'四式串接 4 × 25（依目前等級的休息秒數）× 2 輪',min:30},
+  {t:'記錄每式的 25 公尺划手數與休息秒數',min:5},COOL],
+ gate:['每式間休息 30 秒完成四式','每式間休息 15 秒完成四式','連續不休息完成四式（目標）','每式銜接（觸壁、換姿勢）教練已示範，我能自己做'],
+ ask:['我們上課的四式順序，每式之間的觸壁與換式怎麼銜接？','連續游時，配速與換氣怎麼分配？']}
+];
+
+const DIAG=[
+{k:'換氣後髖部下沉',v:'下巴收更多、抬頭更低：出水只要嘴巴到水面就好，不要整個頭抬起來。'},
+{k:'手臂出不了水',v:'加強第二下打水，並讓推水越推越快；手出水靠的是踢水加推水，不是肩膀硬抬。'},
+{k:'很快就累、喘',v:'縮短每趟距離（先 15 公尺）、拉長休息；頭在水中持續吐氣；不要靠蠻力。'},
+{k:'手腳同時用力、節奏卡住',v:'放慢，改用單臂蝶式或慢動作蝶式重建時機。腿是節拍器，手腳要有先後。'},
+{k:'手入水時臀部沒翹出水面',v:'代表重心沒轉過去：縮小蝶腰幅度、加快頻率，帶起速度後再加划手。'},
+{k:'頭出水後又亂踢一下',v:'破壞節奏。一個週期只有兩下踢：第一下在手入水，第二下在手出水。'}
+];
+
+const STROKES=[
+{key:'free',name:'自由式',tag:'踢水動力弱',mine:'你目前：踢水前進動力弱、速度較慢。',
+ core:'速度 ＝ 划距 × 划頻，推進力主要來自上半身；但踢水負責維持身體水平與轉動，踢不好下半身會沉。',
+ err:['從膝蓋踢（要從髖發力，膝蓋只微彎）','腳踝僵硬、鋤頭腳（腳背打直、腳踝放鬆、腳尖略內八）','踢水幅度太大或剪刀腳（約 30–45 公分）','換氣時抬頭，下半身就沉（轉頭不抬頭）','憋氣不吐氣'],
+ drill:['超人漂／流線型打腿','扶板打腿','側踢（kick on side）','6-1-6：側踢 6 下→划 1 下換邊','Overkick free：踢水加倍、划手放慢','戴蛙鞋練踝關節柔軟度；陸上跪坐壓腳背']},
+{key:'back',name:'仰式',tag:'踢水動力弱',mine:'你目前：踢水前進動力弱、速度較慢。',
+ core:'核心是「平衡＋旋轉」：頭放正、視線朝上、髖部推高，沿脊椎長軸左右滾動，打腿由髖發力、六拍打腿。',
+ err:['臀部、腿下沉：抬頭或彎髖','踩腳踏車式打腿：過度彎膝、腳跟後勾，越踢越沉','鋤頭腳：力量朝下而非朝後','打腿幅度：腳趾剛觸水面，膝蓋不破水','入水越過中線造成蛇行'],
+ drill:['打腿五階段：抱浮板 → 手伸直抓板 → 雙手放大腿 → 一手耳旁一手大腿 → 無板頭躺手上','6-Kick Switch（踢六下換邊）','單臂仰式、雙臂平行仰式','Kayak Drill：持浮板推水，學核心轉體','踝關節柔軟度：研究指出比大腿力量更影響推進']},
+{key:'breast',name:'蛙式',tag:'維持手感',mine:'你目前：已會，先維持，不是這個階段的重點。',
+ core:'口訣：划手、換氣、踢水（收翻蹬夾）、滑行。先划臂後收腿，先伸臂後蹬腿；一次划臂、一次蹬腿、一次呼吸。',
+ err:['踢完不滑行：踢完低頭、手掌貼合伸直，滑行 1–2 秒','憋氣：漂行時吐氣，出水立即吸氣','換氣抬太高','划手太大圈：現代蛙式主張小划手'],
+ drill:['蹬牆漂浮＋流線型','扶邊做「收、翻、蹬、夾」','抓浮板練蛙腿，不要蹬出水面','何巴巴練習：1 划＋換氣＋2 次蛙腿，漂 3 秒；再改 1 次蛙腿']},
+{key:'fly',name:'蝶式',tag:'節奏與換氣（最優先）',mine:'你目前：海豚腿可以；手腳配合還沒開始；換氣後只能游 10 公尺。',
+ core:'腿是節拍器：一個週期兩下踢，第一下在手入水、第二下在手出水。身體波浪從胸到髖再到腿，換氣在推水通過胸腹下方時。',
+ err:['手腳同時用力，節奏卡住','頭出水後又亂踢','換氣抬頭太高，髖部下沉','入水時臀部沒翹出水面（重心沒轉到位）','急著游長距離，動作散掉還硬撐'],
+ drill:['body dolphin：扶邊 → 浮板 → 水下 → 側身','單臂蝶式（每側 25 公尺）','2+2+2：右2＋左2＋雙2','慢動作蝶式（50% 速度誇大時機）','Easy Butterfly、Body-Dolphin Butterfly']}
+];
+
+const YT=[
+{g:'蝶式：手腳節奏（最優先）',k:['蝶式 踢水 划手 配合 口訣','蝶式 兩下踢 一次划','蝶式 手腳配合 教學','蝶式入門教學 皓鈞游泳課堂','基礎蝶式教學 燿宇的游泳學校','單手蝶式 教學','蝶式 節奏 抓不到','蝶式 初學者 常見錯誤','慢動作蝶式 練習','蝶式 分解動作 練習']},
+{g:'蝶式：換氣與體力',k:['蝶式 換氣 教學','蝶式 換氣 時機','蝶式 換氣 髖部下沉','蝶式 換氣 抬頭 太高','蝶式 側邊換氣','蝶式 游不到25公尺','蝶式 體力 分配','蝶式 為什麼這麼喘']},
+{g:'蝶式：蝶腰與海豚腿',k:['蝶式 蝶腰 教學','海豚腿 教學','水下海豚腿 練習','海豚腿 浮板 練習','蝶式 身體波浪 律動','蝶式 陸上 模擬 練習']},
+{g:'自由式：踢水',k:['自由式 打水 教學','自由式 打水 髖部發力','自由式 打水 沒力 原因','自由式 打水 踝關節','自由式 打水 浮板 練習','自由式 打水 膝蓋 彎太多','蛙鞋 打水 練習','超人漂 打水']},
+{g:'自由式：換氣',k:['自由式 換氣 教學','自由式 換氣 吐氣','自由式 側踢 換氣','自由式 換氣 憋氣 喘','自由式 雙側換氣','自由式 轉頭 不抬頭','游泳 水中吐氣 練習','游泳 閉氣 練習 初學']},
+{g:'仰式：踢水與轉體',k:['仰式 打水 教學','仰式 打水 沒力','仰式 打水 腳踝','仰式 六踢換邊','仰式 轉體 教學','仰式 單臂 練習','仰式 初學者 常見錯誤','仰式 髖部 下沉']},
+{g:'蛙式：手腳配合與滑行',k:['蛙式 手腳配合 教學','蛙式 蛙腳 教學','蛙式 滑行 教學','蛙式 換氣 教學','蛙式 初學者 常見錯誤']},
+{g:'四式串接',k:['四式 混合式 轉換 教學','游泳 四式 連續 訓練','混合式 游泳 觸壁 換式','四式 25公尺 練習','游泳 四式 體力 分配']},
+{g:'陸上與柔軟度',k:['游泳 陸上 暖身','游泳 肩膀 伸展','游泳 踝關節 柔軟度','游泳 腳踝 伸展 腳背 繃直','跪坐 腳背 伸展 物理治療師','腳踝 蹠屈 伸展 物理治療師','大腿後側 伸展 毛巾 物理治療師','肌治生活 文&軒 物理治療 腳踝','OGATORE 大腿後側 伸展','游泳 核心 陸上 訓練']}
+];
+
+const CHK=[
+{n:'自由式',i:['眼睛看池底，頭沒有抬','髖部沒有明顯下沉','踢水從髖發力，膝蓋沒有彎很多','換氣時轉頭不抬頭，水中持續吐氣']},
+{n:'仰式',i:['頭放正、視線朝上','髖部推高，肚臍接近水面','打腿腳趾剛觸水面、膝蓋沒破水','沒有蛇行']},
+{n:'蛙式',i:['踢完低頭、手伸直滑行約 1–2 秒','沒有憋氣','換氣沒有抬太高']},
+{n:'蝶式',i:['每週期只踢兩下，腿沒有停','換氣時下巴收、低頭出水','入水時臀部有翹出水面','手出水時不是靠肩膀硬抬']}
+];
+
+function stageIdx(){const v=LS.get('stage',0);return Math.min(Math.max(+v||0,0),STAGES.length-1)}
+
+function renderToday(){
+ const cur=stageIdx();
+ $('#stageChips').innerHTML=STAGES.map((s,i)=>`<button class="chip ${i===cur?'on':''}" data-act="stage" data-i="${i}">${i+1}. ${s.name}</button>`).join('');
+ const s=STAGES[cur],key='done:'+today()+':'+cur,done=LS.get(key,[]);
+ const total=s.menu.reduce((a,m)=>a+m.min,0);
+ $('#todayBody').innerHTML=
+  `<h3>這階段的 3 個重點</h3><ul class="plain">${s.focus.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+   <h3>今日菜單（約 ${total} 分鐘，其餘是趟間休息）</h3>
+   ${s.menu.map((m,i)=>`<div class="row ${done.includes(i)?'done':''}"><input type="checkbox" id="m${i}" data-act="menu" data-i="${i}" ${done.includes(i)?'checked':''}><label for="m${i}">${esc(m.t)}</label><span class="min">${m.min}'</span></div>`).join('')}
+   <p class="hint">已完成 ${done.length}/${s.menu.length}　<button class="ghost" data-act="resetDay">清除今天的勾選</button></p>
+   <details><summary>這階段想問教練的問題</summary><ul class="plain">${s.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`;
+}
+function renderDiag(){
+ $('#diagChips').innerHTML=DIAG.map((d,i)=>`<button class="chip" data-act="diag" data-i="${i}">${esc(d.k)}</button>`).join('');
+}
+function renderPath(){
+ const g=LS.get('gate',{}),cur=stageIdx();
+ $('#pathBody').innerHTML=STAGES.map((s,si)=>{
+  const n=s.gate.filter((_,gi)=>g[si+'-'+gi]).length,pct=Math.round(n/s.gate.length*100);
+  return `<div class="card"><h3>${si+1}. ${esc(s.name)} ${si===cur?'<span class="tag">目前</span>':''}</h3>
+  <div class="bar"><i style="width:${pct}%"></i></div><div class="hint">達成 ${n}/${s.gate.length}</div>
+  ${s.gate.map((t,gi)=>`<div class="row ${g[si+'-'+gi]?'done':''}"><input type="checkbox" id="g${si}_${gi}" data-act="gate" data-k="${si}-${gi}" ${g[si+'-'+gi]?'checked':''}><label for="g${si}_${gi}">${esc(t)}</label></div>`).join('')}
+  <p>${si===cur?'':`<button class="ghost" data-act="stage" data-i="${si}" data-go="today">把這階段設為目前</button>`}</p></div>`}).join('');
+}
+function renderStrokes(){
+ $('#strokeBody').innerHTML=STROKES.map(s=>`<div class="card"><h3>${esc(s.name)} <span class="tag ${s.key==='fly'||s.key==='free'||s.key==='back'?'w':''}">${esc(s.tag)}</span></h3>
+ <p class="hint">${esc(s.mine)}</p><p>${esc(s.core)}</p>
+ <details open><summary>常見問題（對照自己）</summary><ul class="plain">${s.err.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></details>
+ <details><summary>對應練習</summary><ul class="plain">${s.drill.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></details>
+ <p><button class="ghost" data-act="doc" data-k="${s.key}">看這一式的原始教材</button></p></div>`).join('');
+}
+
+const ST_ROUTINE=[
+{n:'踝關節繞圈（先暖身）',dose:'每個方向 10 圈（建議值）',t:'坐椅子，一腳的腳踝放在另一腿的大腿上，一手扶小腿，一手握腳尖輔助轉動，順時針、逆時針都做。',f:'讓腳踝先活動開',src:'TVBS 健康2.0（陳秀娟《不再痠痛的祕訣》）'},
+{n:'跪坐腳背伸展（ankle sit）',dose:'30 秒 × 3 組；太緊就在臀部下墊枕頭或毛巾（建議值）',t:'跪坐，腳背貼地，臀部慢慢往腳跟方向坐，腳踝前側有拉緊感就停，不要痛。',f:'腳背繃直（蹠屈）：直接對應鋤頭腳',src:'資料夾〈自由式〉面向 4（USMS 建議）'},
+{n:'站姿腳背壓地',dose:'每邊 30 秒',t:'站直，一腳向前跨一大步，後腳的腳趾用力下壓，想像腳背貼近地面，重心約 8 成在前腳。',f:'拉伸腳踝前側與小腿前側',src:'星島日報（香港，繁體）報導，柔道治療師 Tomo 老師'},
+{n:'仰臥毛巾腿後側伸展',dose:'每邊 20–30 秒 × 2',t:'躺著，毛巾繞過一腳腳底，把腳舉起，大腿後側會有緊繃感。腹部保持用力，下背不要離開地面。',f:'腿後側（坐姿體前彎碰不到腳趾的主因之一）',src:'早安健康（復健科醫師王思恒；中野修一毛巾伸展）'},
+{n:'四足跪姿三角形（小腿＋腿後側）',dose:'30 秒 × 3 組',t:'四足跪姿，雙膝離地，腳跟往地板方向貼，膝蓋盡量打直，側面看像三角形。太硬時腳跟不用貼地，但膝蓋要伸直。',f:'小腿肚、膝蓋後側、大腿後側一起拉',src:'早安健康（日本物理治療師 OGATORE）'},
+{n:'改良版坐姿體前彎',dose:'每邊 30 秒（建議值）',t:'坐著，一腳膝蓋彎曲固定骨盆，另一腳伸直，身體向前彎。手先抓腳踝，夠軟了再抓腳尖、腳底板。',f:'用比較不傷腰的方式拉腿後側',src:'早安健康（中華肌內效協會同意此做法）'}
+];
+const ST_LINKS=[
+{g:'台灣繁中文章／影片',a:[
+ ['坐姿體前彎其實很傷椎間盤！2 招改良版拉筋（早安健康）','https://www.edh.tw/article/26888','仰臥毛巾與改良版前彎，含醫師提醒'],
+ ['「雙腿伸直坐下」測腰痛風險＋大腿後側伸展（早安健康・OGATORE）','https://edh.tw/articles/EiPCEoV','分三種僵硬程度給對應動作'],
+ ['陳宗威物理治療師：毛巾伸展後大腿（元氣網・影片）','https://health.udn.com/health/story/6033/6470653','含後大腿、腰椎、臀部伸展影片'],
+ ['物理治療師教 4 個動作提升腳踝活動度（元氣網・影片）','https://health.udn.com/health/story/6033/6062871','偏整體腳踝活動度，有影片'],
+ ['踝關節繞圈教學（TVBS 健康2.0）','https://health.tvbs.com.tw/exercise/363733','坐姿腳踝繞圈做法'],
+ ['物理治療師的伸展基本觀念：先暖身、每個動作停留多久（關鍵評論網）','https://www.thenewslens.com/article/268299','伸展前須知'],
+ ['伸展大腿後肌的效果能維持多久？（三采文化・LINE TODAY）','https://today.line.me/tw/v2/article/x2VlRM1','提醒柔軟度要靠持續累積']]},
+{g:'香港繁體',a:[
+ ['腳踝僵硬 3 招 30 秒伸展（星島日報）','https://www.stheadline.com/health-care/3525037/','含腳背壓地的站姿動作']]}
+];
+const ST_YT_ZH=['游泳 腳踝 伸展 腳背 繃直','跪坐 腳背 伸展 物理治療師','腳踝 蹠屈 伸展 物理治療師','腳踝 活動度 物理治療師','鋤頭腳 改善','腳背 繃不直 改善','大腿後側 伸展 毛巾 物理治療師','坐姿體前彎 摸不到腳趾 改善','腿後肌 伸展 物理治療師','肌治生活 文&軒 物理治療 腳踝','OGATORE 大腿後側 伸展','游泳 踝關節 柔軟度'];
+function renderStretch(){
+ const key='sdone:'+today(),done=LS.get(key,[]);
+ const yt=k=>`<a class="chip" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(k)}">${esc(k)}</a>`;
+ $('#stretchBody').innerHTML=`
+ <div class="card"><h2>陸上伸展：腳踝與腿後側</h2>
+ <p>你有兩個不同的問題，要分開處理：</p>
+ <ul class="plain">
+ <li><b>腳踝僵硬、鋤頭腳</b>：腳背往下繃直（蹠屈）的角度不夠，會直接影響自由式、仰式、蝶式的踢水，這是你目前的弱項，優先處理。</li>
+ <li><b>坐姿體前彎摸不到腳趾</b>：主要是大腿後側、小腿和下背的活動度。這和踢水是兩條線，所以先練腳踝，腿後側每天少量慢慢做就好。（這是我的判斷，請以教練和物理治療師的意見為準。）</li></ul>
+ <p class="hint">柔軟度靠每天一點點累積，一次拉很久效果並不持久（見下方三采文化文章）。先暖身再拉，動作到「有拉緊感但不痛」就停。</p></div>
+ <div class="card"><h2>每日約 10–12 分鐘菜單（今天）</h2>
+ <p class="hint">建議洗完澡或下水後做；下水前的暖身仍以輕鬆活動為主（這是我的建議）。勾選只記在這個瀏覽器。</p>
+ ${ST_ROUTINE.map((r,i)=>`<div class="row ${done.includes(i)?'done':''}"><input type="checkbox" id="st${i}" data-act="st" data-i="${i}" ${done.includes(i)?'checked':''}><label for="st${i}"><b>${esc(r.n)}</b>・${esc(r.dose)}<br><span class="hint">${esc(r.t)}<br>目的：${esc(r.f)}｜來源：${esc(r.src)}</span></label></div>`).join('')}
+ <p class="hint">已完成 ${done.length}/${ST_ROUTINE.length}</p></div>
+ <div class="card"><h2>注意事項</h2><ul class="plain">
+ <li>有拉緊感即可，痛就停；不要彈震、不要憋氣。</li>
+ <li>坐姿體前彎用力硬彎，有復健科醫師提醒可能增加腰椎負擔；摸不到腳趾時改用上面的仰臥毛巾版。</li>
+ <li>曾扭傷腳踝、阿基里斯腱或腰有問題的人，開始前先問物理治療師或醫師。</li>
+ <li>這份內容是自學參考，不是醫療建議。</li></ul></div>
+ ${ST_LINKS.map(x=>`<div class="card"><h3>${esc(x.g)}</h3><ul class="plain">${x.a.map(a=>`<li><a target="_blank" rel="noopener noreferrer" href="${a[1]}">${esc(a[0])}</a><br><span class="hint">${esc(a[2])}</span></li>`).join('')}</ul></div>`).join('')}
+ <div class="card"><h3>YouTube：中文關鍵字（優先看台灣物理治療師）</h3><div class="chips">${ST_YT_ZH.map(k=>yt(k)).join('')}</div></div>`;
+}
+
+const YB={a:['自由式','仰式','蛙式','蝶式','四式','游泳'],b:['踢水','打水沒力','划手','換氣','節奏','手腳配合','滑行','轉體','體力分配','柔軟度','初學者常見錯誤'],c:['教學','練習方式','分解動作','示範','一次搞懂','台灣教練']};
+function ytUrl(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
+function updYT(){const q=['ytA','ytB','ytC'].map(i=>$('#'+i).value).join(' ');const a=$('#ytGo');a.href=ytUrl(q);a.textContent='在 YouTube 搜尋：'+q}
+function renderYT(){
+ const opt=l=>l.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('#ytBody').innerHTML=`<div class="card"><h3>組合產生器</h3><p class="hint">選三項，自動組成關鍵字。例：蝶式 換氣 教學。</p>
+ <label class="f">泳式</label><select id="ytA" data-act="ytb">${opt(YB.a)}</select>
+ <label class="f">主題</label><select id="ytB" data-act="ytb">${opt(YB.b)}</select>
+ <label class="f">形式</label><select id="ytC" data-act="ytb">${opt(YB.c)}</select>
+ <p><a class="chip on" id="ytGo" target="_blank" rel="noopener noreferrer" href="#">搜尋</a></p></div>`+YT.map(x=>`<div class="card"><h3>${esc(x.g)}</h3><div class="chips">${x.k.map(k=>`<a class="chip" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}</div></div>`).join('');
+ updYT();
+}
+function renderChk(){
+ const c=LS.get('chk',{});
+ $('#chkBody').innerHTML=CHK.map((s,si)=>`<h3>${s.n}</h3>${s.i.map((t,i)=>`<div class="row ${c[si+'-'+i]?'done':''}"><input type="checkbox" id="c${si}_${i}" data-act="chk" data-k="${si}-${i}" ${c[si+'-'+i]?'checked':''}><label for="c${si}_${i}">${esc(t)}</label></div>`).join('')}`).join('')+'<p><button class="ghost" data-act="chkReset">全部取消勾選</button></p>';
+}
+function renderLog(){
+ const L=LS.get('log',[]).slice().sort((a,b)=>a.d<b.d?1:-1);
+ $('#logList').innerHTML=L.length?L.map(e=>`<div class="entry"><b>${esc(e.d)}</b> <span class="tag">${esc(e.s)}</span> 感覺 ${esc(e.f)}/5${e.fly!==''&&e.fly!=null?` ・ 蝶式 ${esc(e.fly)} 公尺`:''}<br>${esc(e.did||'')}${e.ask?`<br><span class="hint">問教練：${esc(e.ask)}</span>`:''}<br><button class="ghost" data-act="del" data-id="${e.id}">刪除</button></div>`).join(''):'<p class="hint">還沒有紀錄。</p>';
+ const pts=L.filter(e=>e.fly!==''&&e.fly!=null&&!isNaN(+e.fly)).slice(0,12).reverse();
+ if(pts.length){const mx=Math.max(25,...pts.map(p=>+p.fly));
+  $('#flyChart').innerHTML=`<div class="bars">${pts.map(p=>`<div style="height:${Math.max(3,+p.fly/mx*100)}%" title="${esc(p.d)}"><span>${esc(p.fly)}</span></div>`).join('')}</div><p class="hint">最近 ${pts.length} 筆，由左到右為舊到新；目標 25 公尺。</p>`}
+ else $('#flyChart').innerHTML='還沒有資料。';
+}
+function show(tab){
+ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ $$('main > section').forEach(s=>s.classList.toggle('on',s.id===tab));
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab],[data-act]');if(!t)return;
+ if(t.dataset.tab){show(t.dataset.tab);return}
+ const a=t.dataset.act,i=+t.dataset.i;
+ if(a==='stage'){LS.set('stage',i);renderToday();renderPath();if(t.dataset.go)show(t.dataset.go)}
+ else if(a==='diag'){$('#diagOut').innerHTML=`<b>${esc(DIAG[i].k)}</b>：${esc(DIAG[i].v)}`;$$('#diagChips .chip').forEach((c,j)=>c.classList.toggle('on',j===i))}
+ else if(a==='resetDay'){LS.set('done:'+today()+':'+stageIdx(),[]);renderToday()}
+ else if(a==='doc'){show('full');const d=document.getElementById('doc-'+t.dataset.k);if(d){d.open=true;d.scrollIntoView()}}
+ else if(a==='chkReset'){LS.set('chk',{});renderChk()}
+ else if(a==='del'){if(confirm('刪除這筆紀錄？')){LS.set('log',LS.get('log',[]).filter(x=>String(x.id)!==t.dataset.id));renderLog()}}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(!t.dataset||!t.dataset.act)return;
+ if(t.dataset.act==='menu'){const k='done:'+today()+':'+stageIdx(),d=LS.get(k,[]),i=+t.dataset.i;
+  LS.set(k,t.checked?[...new Set([...d,i])]:d.filter(x=>x!==i));renderToday()}
+ else if(t.dataset.act==='gate'){const g=LS.get('gate',{});g[t.dataset.k]=t.checked;LS.set('gate',g);renderPath()}
+ else if(t.dataset.act==='chk'){const c=LS.get('chk',{});c[t.dataset.k]=t.checked;LS.set('chk',c);renderChk()}
+ else if(t.dataset.act==='ytb'){updYT()}
+ else if(t.dataset.act==='st'){const k='sdone:'+today(),d=LS.get(k,[]),i=+t.dataset.i;LS.set(k,t.checked?[...new Set([...d,i])]:d.filter(x=>x!==i));renderStretch()}
+});
+$('#logForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const L=LS.get('log',[]);
+ L.push({id:Date.now(),d:$('#lDate').value,s:STAGES[+$('#lStage').value].name,did:$('#lDid').value.trim(),fly:$('#lFly').value,f:$('#lFeel').value,ask:$('#lAsk').value.trim()});
+ LS.set('log',L);
+ ['lDid','lFly','lAsk'].forEach(id=>$('#'+id).value='');
+ renderLog();
+});
+$('#exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(LS.get('log',[]),null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='游泳練習日誌-'+today()+'.json';a.click();
+});
+$('#lDate').value=today();
+$('#lStage').innerHTML=STAGES.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.name)}</option>`).join('');
+$('#lStage').value=String(stageIdx());
+renderToday();renderDiag();renderPath();renderStrokes();renderYT();renderStretch();renderChk();renderLog();
+</script>
+</body>
+</html>
